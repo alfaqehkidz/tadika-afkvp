@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfaqeh Kidz Workspace — Sistem Pengurusan Pelajar 2027–2030</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       TEMA WARNA & GAYA VISUAL ("SOFT RED BURGUNDY") + FON QUICKSAND
+       ========================================================================= */
+    :root {
+      --bg-canvas: #fbf5f6;
+      --dot-primary: #e5bcc3;
+      --dot-secondary: #f1d5da;
+      --primary-burgundy: #882d3c;
+      --primary-burgundy-hover: #681f2b;
+      --soft-tint: #fdf2f4;
+      --soft-tint-hover: #fae4e8;
+      --border-soft: #ebd3d7;
+      --border-row: #f0dce0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --shadow-burgundy: 0 12px 28px -8px rgba(114, 34, 48, 0.08), 0 4px 12px -4px rgba(114, 34, 48, 0.05);
+    }
+
+    * {
+      font-family: 'Quicksand', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(var(--dot-primary) 1.25px, transparent 1.25px),
+        radial-gradient(var(--dot-secondary) 1.25px, transparent 1.25px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .card-surface {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-burgundy);
+    }
+
+    .bg-burgundy-gradient {
+      background: linear-gradient(135deg, #9e3b4b 0%, #882d3c 50%, #7a2533 100%);
+      box-shadow: 0 14px 30px -8px rgba(114, 34, 48, 0.25);
+    }
+
+    .btn-burgundy {
+      background: linear-gradient(135deg, #9e3b4b 0%, #882d3c 50%, #7a2533 100%);
+      color: #ffffff;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 16px -4px rgba(114, 34, 48, 0.28);
+    }
+
+    .btn-burgundy:hover {
+      background: #681f2b;
+      transform: translateY(-1px);
+    }
+
+    .btn-soft {
+      background-color: var(--soft-tint);
+      color: var(--primary-burgundy);
+      border: 1px solid var(--border-soft);
+      transition: all 0.18s ease;
+    }
+
+    .btn-soft:hover {
+      background-color: var(--soft-tint-hover);
+    }
+
+    .input-soft {
+      background-color: var(--soft-tint);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+    }
+
+    .input-soft:hover {
+      background-color: var(--soft-tint-hover);
+    }
+
+    .input-soft:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: var(--primary-burgundy);
+      box-shadow: 0 0 0 3px rgba(136, 45, 60, 0.12);
+    }
+
+    /* Palet 5 Tona Kad / Nota Lembut */
+    .tone-merlot {
+      background-color: #f9eaed;
+      border: 1px solid #e4bec6;
+      box-shadow: var(--shadow-burgundy);
+    }
+    .tone-merlot .tone-badge {
+      background-color: #f2d6dc;
+      color: #5c1824;
+    }
+    .tone-merlot .tone-title {
+      color: #5c1824;
+    }
+
+    .tone-rose {
+      background-color: #fbeef0;
+      border: 1px solid #ecc6cd;
+      box-shadow: var(--shadow-burgundy);
+    }
+    .tone-rose .tone-badge {
+      background-color: #f5dce1;
+      color: #661e2b;
+    }
+    .tone-rose .tone-title {
+      color: #661e2b;
+    }
+
+    .tone-velvet {
+      background-color: #f6e6ea;
+      border: 1px solid #dfb7c1;
+      box-shadow: var(--shadow-burgundy);
+    }
+    .tone-velvet .tone-badge {
+      background-color: #ecd0d7;
+      color: #521422;
+    }
+    .tone-velvet .tone-title {
+      color: #521422;
+    }
+
+    .tone-berry {
+      background-color: #f7e8ef;
+      border: 1px solid #e2bdd0;
+      box-shadow: var(--shadow-burgundy);
+    }
+    .tone-berry .tone-badge {
+      background-color: #eed2e0;
+      color: #571835;
+    }
+    .tone-berry .tone-title {
+      color: #571835;
+    }
+
+    .tone-blush {
+      background-color: #fbf0ee;
+      border: 1px solid #ebd0cb;
+      box-shadow: var(--shadow-burgundy);
+    }
+    .tone-blush .tone-badge {
+      background-color: #f4dfdb;
+      color: #61231f;
+    }
+    .tone-blush .tone-title {
+      color: #61231f;
+    }
+
+    /* Aksen Khas Google Sheets (Hijau Zamrud Lembut) */
+    .sheets-pill {
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+      transition: all 0.18s ease;
+    }
+
+    .sheets-pill:hover {
+      background-color: #d1fae5;
+    }
+
+    /* Custom Scrollbar Halus */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fdf2f4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #dfb7c1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #882d3c;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#f2d6dc] selection:text-[#5c1824]">
+
+  <!-- =======================================================================
+       HEADER ATAS & NAVIGASI CAWANGAN + SESI (2027–2030)
+       ======================================================================= -->
+  <header class="sticky top-0 z-30 bg-[#fbf5f6]/90 backdrop-blur-md border-b border-[#ebd3d7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <!-- Identiti Jenama -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-burgundy-gradient flex items-center justify-center text-white shrink-0">
+              <!-- Ikon Buku & Topi Akademik SVG -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-lg sm:text-xl font-bold text-[#1e293b] tracking-tight truncate">
+                  Alfaqeh Kidz Workspace
+                </h1>
+                <span class="rounded-full bg-[#f2d6dc] text-[#5c1824] text-[11px] font-bold px-2.5 py-0.5">
+                  Cawangan Villa Putra
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#64748b] truncate">
+                Sistem Pengurusan Pelajar Sesi 2027–2030
+              </p>
+            </div>
+          </div>
+
+          <!-- Butang Google Sheets (Mobile) -->
+          <button onclick="openSheetsModal()" class="lg:hidden sheets-pill rounded-full px-3.5 py-2 text-xs font-bold inline-flex items-center gap-1.5 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-[#10b981]" id="mobileSyncDot"></span>
+            <span>Sheets</span>
+          </button>
+        </div>
+
+        <!-- Bar Kawalan: Tab Dashboard & Villa Putra + Pilihan Tahun + Google Sheets -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
+          <!-- Tab Utama: Dashboard di sebelah kiri bar cawangan -->
+          <div class="inline-flex items-center bg-[#fdf2f4] border border-[#ebd3d7] rounded-full p-1">
+            <button id="navTabDashboard" onclick="switchView('dashboard')" class="rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all">
+              Dashboard
+            </button>
+            <button id="navTabVillaPutra" onclick="switchView('villaputra')" class="rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all">
+              Villa Putra
+            </button>
+          </div>
+
+          <!-- 4 Tab Sesi / Tahun (2027–2030) dengan Kaunter Pelajar Dinamik -->
+          <div class="relative inline-flex items-center">
+            <label for="headerYearDropdown" class="sr-only">Pilih Sesi Tahun</label>
+            <select
+              id="headerYearDropdown"
+              onchange="selectYear(this.value)"
+              class="input-soft rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold text-[#5c1824] cursor-pointer"
+            >
+              <!-- Dijana oleh JS -->
+            </select>
+          </div>
+
+          <!-- Butang Google Sheets (Desktop) -->
+          <button onclick="openSheetsModal()" class="hidden lg:inline-flex sheets-pill rounded-full px-4 py-2 text-xs font-bold items-center gap-2 shrink-0">
+            <span id="desktopSyncDot" class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>
+            <span id="desktopSyncLabel">Google Sheets • Auto-Sync</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Notifikasi / Status -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] hidden">
+    <div id="toastCard" class="rounded-2xl px-4 py-3 shadow-lg border flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold">
+      <span id="toastMessage"></span>
+      <button onclick="hideToast()" class="text-xs font-bold opacity-75 hover:opacity-100 px-1.5">✕</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       KANDUNGAN UTAMA
+       ======================================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ==================== PAPARAN 1: DASHBOARD KESELURUHAN ==================== -->
+    <section id="viewDashboard" class="space-y-6">
+      <!-- Sepanduk Ringkasan Sesi (Gradien Burgundy 3-Tona) -->
+      <div class="bg-burgundy-gradient rounded-3xl p-6 sm:p-7 text-white">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-xs rounded-full px-3 py-1 text-xs font-bold">
+              <span>Cawangan Villa Putra</span>
+              <span>•</span>
+              <span>Sesi <span class="dashYearText">2027</span></span>
+            </div>
+            <p id="dashHeroStatsLine" class="text-sm sm:text-base text-white/95 font-medium pt-1">
+              <!-- Diisi oleh JS -->
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button onclick="switchView('villaputra')" class="bg-white text-[#882d3c] hover:bg-[#fdf2f4] rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold transition shadow-sm">
+              Buka Senarai Villa Putra
+            </button>
+            <button onclick="goToVillaPutraChecklist()" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold transition">
+              Checklist &amp; Stok Baju
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Kad KPI Gabungan -->
+      <div id="dashKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <!-- Dijana oleh JS -->
+      </div>
+
+      <!-- 2 Carta Bar SVG Responsif -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Carta 1: Pecahan Umur 3, 4, 5 & 6 Tahun -->
+        <div class="card-surface rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-[#1e293b]">Pecahan Umur 3–6 Tahun</h2>
+              <p class="text-xs text-[#64748b]">Sesi <span class="dashYearText">2027</span> • Cawangan Villa Putra</p>
+            </div>
+            <div class="inline-flex rounded-full bg-[#fdf2f4] border border-[#ebd3d7] p-0.5 self-start">
+              <button id="chartModeGenderBtn" onclick="setAgeChartMode('gender')" class="rounded-full px-3 py-1 text-xs font-bold transition">
+                Ikut Jantina
+              </button>
+              <button id="chartModePackageBtn" onclick="setAgeChartMode('package')" class="rounded-full px-3 py-1 text-xs font-bold transition">
+                Ikut Pakej
+              </button>
+            </div>
+          </div>
+          <div id="dashAgeChartContainer" class="w-full">
+            <!-- SVG dijana oleh JS -->
+          </div>
+        </div>
+
+        <!-- Carta 2: Perbandingan Enrolmen Merentas Sesi 2027 – 2030 -->
+        <div class="card-surface rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-[#1e293b]">Perbandingan Enrolmen (2027–2030)</h2>
+              <p class="text-xs text-[#64748b]">Jumlah pelajar mengikut tahun sesi akademik</p>
+            </div>
+            <span class="rounded-full bg-[#f2d6dc] text-[#5c1824] px-3 py-1 text-xs font-bold">4 Sesi</span>
+          </div>
+          <div id="dashMultiYearChartContainer" class="w-full">
+            <!-- SVG dijana oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAPARAN 2: VILLA PUTRA (SENARAI, STOK & CHECKLIST) ==================== -->
+    <section id="viewVillaPutra" class="space-y-6 hidden">
+      <!-- Bar Tajuk & Tindakan Utama Cawangan -->
+      <div class="card-surface rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="rounded-full bg-[#f2d6dc] text-[#5c1824] px-3 py-0.5 text-xs font-bold">Cawangan Villa Putra</span>
+              <span class="rounded-full bg-[#fdf2f4] border border-[#ebd3d7] text-[#882d3c] px-3 py-0.5 text-xs font-bold">
+                Sesi <span class="vpYearText">2027</span>
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#1e293b] mt-1.5">
+              Senarai Pelajar, Stok Baju &amp; Checklist
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openAddStudentModal()" class="btn-burgundy rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+              <span>+ Tambah Pelajar</span>
+            </button>
+            <button onclick="exportCsvCurrentYear()" class="btn-soft rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+              <span>Eksport CSV</span>
+            </button>
+            <button onclick="openSheetsModal()" class="sheets-pill rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+              <span>Sync Sheets</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Kad KPI Cawangan -->
+      <div id="vpKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <!-- Dijana oleh JS -->
+      </div>
+
+      <!-- Stok Baju Uniform (Girl & Boy, Saiz XS – L) & Checklist Tambahan -->
+      <div id="vpStockAndChecklistSection" class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Stok Baju Uniform (7 Kolum di XL) -->
+        <div class="xl:col-span-7 card-surface rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-[#1e293b]">Stok Baju Uniform (Boy &amp; Girl)</h3>
+              <p class="text-xs text-[#64748b]">
+                Auto-tolak 1 bila <strong>Dah ambil baju</strong> ditanda; auto-tambah 1 jika tanda dibatal atau rekod dipadam.
+              </p>
+            </div>
+            <span class="rounded-full bg-[#fdf2f4] border border-[#ebd3d7] text-[#882d3c] px-3 py-1 text-xs font-bold self-start">
+              Saiz XS – L
+            </span>
+          </div>
+
+          <!-- Grid Stok Boy & Girl -->
+          <div id="uniformStockCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Dijana oleh JS -->
+          </div>
+
+          <!-- Borang + Tambah / Set Baki / Kosongkan -->
+          <form onsubmit="handleStockFormSubmit(event)" class="rounded-2xl bg-[#fdf2f4] border border-[#ebd3d7] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-bold text-[#5c1824] uppercase tracking-wider">Kemas Kini Stok Pantas</span>
+              <div class="inline-flex rounded-full bg-white border border-[#ebd3d7] p-0.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="stockActionMode" value="add" checked class="sr-only peer" />
+                  <span class="peer-checked:bg-[#882d3c] peer-checked:text-white text-[#64748b] rounded-full px-3 py-1 text-xs font-bold inline-block transition">
+                    + Tambah
+                  </span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="stockActionMode" value="set" class="sr-only peer" />
+                  <span class="peer-checked:bg-[#882d3c] peer-checked:text-white text-[#64748b] rounded-full px-3 py-1 text-xs font-bold inline-block transition">
+                    Set Baki
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-[#64748b] mb-1">Jantina</label>
+                <select id="stockFormGender" class="input-soft w-full rounded-xl px-3 py-2 text-xs font-bold">
+                  <option value="Boy">Boy (Lelaki)</option>
+                  <option value="Girl">Girl (Perempuan)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#64748b] mb-1">Saiz</label>
+                <select id="stockFormSize" class="input-soft w-full rounded-xl px-3 py-2 text-xs font-bold">
+                  <option value="XS">XS</option>
+                  <option value="S">S</option>
+                  <option value="M">M</option>
+                  <option value="L">L</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#64748b] mb-1">Bilangan Helai</label>
+                <input id="stockFormQty" type="number" min="0" value="1" required class="input-soft w-full rounded-xl px-3 py-2 text-xs font-bold" />
+              </div>
+              <div class="flex items-end gap-1.5">
+                <button type="submit" class="btn-burgundy flex-1 rounded-xl px-3 py-2 text-xs font-bold">
+                  Simpan
+                </button>
+                <button type="button" onclick="clearAllUniformStock()" title="Kosongkan semua stok baju" class="rounded-xl bg-[#fbf0ee] hover:bg-[#f4dfdb] border border-[#ebd0cb] text-[#61231f] px-2.5 py-2 text-xs font-bold transition">
+                  Kosongkan
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Checklist & Item Tambahan (5 Kolum di XL) -->
+        <div class="xl:col-span-5 card-surface rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#1e293b]">Checklist &amp; Item Tambahan</h3>
+                <p class="text-xs text-[#64748b]">
+                  Item asas dan item tambahan akan muncul pada borang pelajar, penapis &amp; eksport CSV.
+                </p>
+              </div>
+              <span id="checklistItemCountBadge" class="rounded-full bg-[#f2d6dc] text-[#5c1824] px-3 py-1 text-xs font-bold shrink-0">
+                0 Item
+              </span>
+            </div>
+
+            <!-- Senarai Semua Item Checklist -->
+            <div id="checklistManagerList" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+              <!-- Dijana oleh JS -->
+            </div>
+          </div>
+
+          <!-- Borang Tambah Item Checklist Tambahan Baharu -->
+          <form onsubmit="handleAddExtraChecklist(event)" class="rounded-2xl bg-[#fdf2f4] border border-[#ebd3d7] p-4 space-y-2.5">
+            <label for="newExtraChecklistInput" class="block text-xs font-bold text-[#5c1824]">
+              + Tambah Item Checklist Tambahan Baharu
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                id="newExtraChecklistInput"
+                type="text"
+                required
+                placeholder="Contoh: Bayaran yuran tahunan / Buku aktiviti..."
+                class="input-soft flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium"
+              />
+              <button type="submit" class="btn-burgundy rounded-xl px-4 py-2 text-xs sm:text-sm font-bold shrink-0">
+                Tambah
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Penapis & Carian Pantas -->
+      <div class="card-surface rounded-3xl p-5 sm:p-6 space-y-4">
+        <!-- Tab Umur: Semua, 3 Thn, 4 Thn, 5 Thn, 6 Thn -->
+        <div id="vpAgeTabsContainer" class="flex flex-wrap items-center gap-2">
+          <!-- Dijana oleh JS -->
+        </div>
+
+        <!-- Bar Carian & Dropdown Penapis -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+          <div class="lg:col-span-5">
+            <label for="vpSearchInput" class="sr-only">Cari pelajar atau no. telefon</label>
+            <input
+              id="vpSearchInput"
+              type="text"
+              oninput="renderVillaPutraView()"
+              placeholder="Cari nama pelajar, no. tel ibu atau no. tel ayah..."
+              class="input-soft w-full rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-medium"
+            />
+          </div>
+
+          <div class="lg:col-span-2">
+            <select id="vpFilterPackage" onchange="renderVillaPutraView()" class="input-soft w-full rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+              <option value="ALL">Semua Pakej</option>
+              <option value="Tadika Sahaja">Tadika Sahaja</option>
+              <option value="Tadika dan Transit">Tadika dan Transit</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <select id="vpFilterStatus" onchange="renderVillaPutraView()" class="input-soft w-full rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+              <option value="ALL">Semua Status</option>
+              <option value="Pelajar Baru">Pelajar Baru</option>
+              <option value="Pelajar Lama">Pelajar Lama</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-3 flex items-center gap-2">
+            <select id="vpFilterChecklistOrGender" onchange="renderVillaPutraView()" class="input-soft flex-1 rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+              <!-- Dijana oleh JS -->
+            </select>
+            <button onclick="resetVillaPutraFilters()" title="Set semula penapis" class="btn-soft rounded-2xl px-3 py-2.5 text-xs font-bold shrink-0">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Jumlah Hasil Tapisan -->
+        <div class="flex items-center justify-between text-xs text-[#64748b] pt-1">
+          <span id="vpFilteredCountText" class="font-semibold">Memaparkan 0 pelajar</span>
+          <span id="vpActiveFilterBadge" class="font-bold text-[#882d3c]"></span>
+        </div>
+
+        <!-- Jadual Desktop (lg ke atas) -->
+        <div class="hidden lg:block overflow-x-auto rounded-2xl border border-[#f0dce0] bg-white">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#fdf2f4] border-b border-[#ebd3d7] text-xs uppercase tracking-wider text-[#5c1824]">
+                <th class="py-3.5 px-4 font-bold w-14">Bil</th>
+                <th class="py-3.5 px-4 font-bold">Nama Pelajar &amp; No. Telefon</th>
+                <th class="py-3.5 px-4 font-bold w-36">Umur, Jantina &amp; Saiz</th>
+                <th class="py-3.5 px-4 font-bold w-44">Pakej &amp; Status</th>
+                <th class="py-3.5 px-4 font-bold w-32 text-center">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="desktopStudentTableBody" class="divide-y divide-[#f0dce0] text-sm">
+              <!-- Dijana oleh JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paparan Kad Mudah Alih (< lg) -->
+        <div id="mobileStudentCards" class="lg:hidden space-y-3">
+          <!-- Dijana oleh JS -->
+        </div>
+      </div>
+
+      <!-- Graf & Pecahan Kapasiti Kelas Umur (3–6 Tahun) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 card-surface rounded-3xl p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-bold text-[#1e293b] mb-1">Graf Lelaki &amp; Perempuan Mengikut Umur</h3>
+          <p class="text-xs text-[#64748b] mb-4">Cawangan Villa Putra • Sesi <span class="vpYearText">2027</span></p>
+          <div id="vpGenderAgeSvgContainer">
+            <!-- SVG dijana oleh JS -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 card-surface rounded-3xl p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-bold text-[#1e293b] mb-1">Pecahan Kelas Umur (3–6 Tahun)</h3>
+          <p class="text-xs text-[#64748b] mb-4">Ringkasan pakej &amp; kemasukan setiap kumpulan umur</p>
+          <div id="vpAgeCapacityCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Dijana oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       MODAL 1: TAMBAH / SUNTING PELAJAR
+       ======================================================================= -->
+  <div id="studentModal" class="fixed inset-0 z-50 hidden bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-[#ebd3d7] rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-[#f0dce0]">
+        <div>
+          <span class="rounded-full bg-[#f2d6dc] text-[#5c1824] px-3 py-0.5 text-xs font-bold">Cawangan Villa Putra</span>
+          <h3 id="studentModalTitle" class="text-lg sm:text-xl font-bold text-[#1e293b] mt-1">Tambah Pelajar Baharu</h3>
+        </div>
+        <button onclick="closeStudentModal()" class="btn-soft rounded-full w-9 h-9 flex items-center justify-center font-bold text-sm">✕</button>
+      </div>
+
+      <form id="studentForm" onsubmit="handleSaveStudent(event)" class="mt-5 space-y-4">
+        <input type="hidden" id="editStudentId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="studentName" class="block text-xs font-bold text-[#1e293b] mb-1.5">Nama Penuh Pelajar *</label>
+            <input id="studentName" type="text" required placeholder="Contoh: MUHAMMAD AIMAN BIN AHMAD" class="input-soft w-full rounded-2xl px-4 py-2.5 text-sm font-semibold uppercase" />
+          </div>
+
+          <div>
+            <label for="studentYear" class="block text-xs font-bold text-[#1e293b] mb-1.5">Sesi / Tahun Akademik *</label>
+            <select id="studentYear" class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="studentAge" onchange="onStudentAgeOrGenderChange()" class="block text-xs font-bold text-[#1e293b] mb-1.5">Umur *</label>
+            <select id="studentAge" onchange="onStudentAgeOrGenderChange()" class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
+              <option value="3">3 Tahun</option>
+              <option value="4">4 Tahun</option>
+              <option value="5">5 Tahun</option>
+              <option value="6">6 Tahun</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="studentGender" class="block text-xs font-bold text-[#1e293b] mb-1.5">Jantina *</label>
+            <select id="studentGender" onchange="onStudentAgeOrGenderChange()" class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
+              <option value="Lelaki">Lelaki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="studentShirtSize" class="block text-xs font-bold text-[#1e293b]">Saiz Baju Uniform</label>
+              <button type="button" onclick="applyAutoShirtSize()" class="text-[11px] font-bold text-[#882d3c] hover:underline">
+                Auto ikut umur
+              </button>
+            </div>
+            <select id="studentShirtSize" class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="studentPackage" class="block text-xs font-bold text-[#1e293b] mb-1.5">Pakej Program *</label>
+            <select id="studentPackage" class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
+              <option value="Tadika Sahaja">Tadika Sahaja</option>
+              <option value="Tadika dan Transit">Tadika dan Transit</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="studentStatus" class="block text-xs font-bold text-[#1e293b] mb-1.5">Status Kemasukan *</label>
+            <select id="studentStatus" class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
+              <option value="Pelajar Baru">Pelajar Baru</option>
+              <option value="Pelajar Lama">Pelajar Lama</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="studentTelIbu" class="block text-xs font-bold text-[#1e293b] mb-1.5">No. Tel Ibu</label>
+            <input id="studentTelIbu" type="tel" placeholder="Contoh: 0123456789" class="input-soft w-full rounded-2xl px-4 py-2.5 text-sm font-medium" />
+          </div>
+
+          <div>
+            <label for="studentTelAyah" class="block text-xs font-bold text-[#1e293b] mb-1.5">No. Tel Ayah</label>
+            <input id="studentTelAyah" type="tel" placeholder="Contoh: 0198765432" class="input-soft w-full rounded-2xl px-4 py-2.5 text-sm font-medium" />
+          </div>
+        </div>
+
+        <!-- Kotak Semak Checklist (Asas + Tambahan) -->
+        <div class="rounded-2xl bg-[#fdf2f4] border border-[#ebd3d7] p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#5c1824]">Checklist Pelajar</span>
+            <span class="text-[11px] text-[#64748b]">Menanda "Dah ambil baju" akan menolak 1 stok baju mengikut jantina &amp; saiz</span>
+          </div>
+          <div id="modalChecklistContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <!-- Dijana oleh JS -->
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-[#f0dce0]">
+          <button type="button" onclick="closeStudentModal()" class="btn-soft rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold">
+            Batal
+          </button>
+          <button type="submit" class="btn-burgundy rounded-full px-6 py-2.5 text-xs sm:text-sm font-bold">
+            Simpan Rekod
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: SAMBUNGAN GOOGLE SHEETS (AUTO-SYNC 2-HALA)
+       ======================================================================= -->
+  <div id="sheetsModal" class="fixed inset-0 z-50 hidden bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-[#ebd3d7] rounded-3xl max-w-3xl w-full p-6 sm:p-7 shadow-2xl my-8 max-h-[92vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#f0dce0]">
+        <div>
+          <span class="sheets-pill rounded-full px-3 py-0.5 text-xs font-bold inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+            Integrasi Google Sheets (Auto-Sync 2-Hala)
+          </span>
+          <h3 class="text-lg sm:text-xl font-bold text-[#1e293b] mt-1.5">Tetapan &amp; Penyelarasan Google Apps Script</h3>
+        </div>
+        <button onclick="closeSheetsModal()" class="btn-soft rounded-full w-9 h-9 flex items-center justify-center font-bold text-sm">✕</button>
+      </div>
+
+      <!-- URL Web App & Toggle Auto-Sync -->
+      <div class="space-y-3">
+        <div>
+          <label for="sheetsWebAppUrl" class="block text-xs font-bold text-[#1e293b] mb-1.5">
+            URL Web App Google Apps Script
+          </label>
+          <input id="sheetsWebAppUrl" type="url" class="input-soft w-full rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-medium" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#ecfdf5] border border-[#a7f3d0] px-4 py-3">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-bold text-[#047857]">
+            <input id="sheetsAutoSyncCheckbox" type="checkbox" class="w-4 h-4 accent-[#047857] rounded" />
+            <span>Aktifkan Auto-Sync 2-Hala automatik setiap kali data berubah</span>
+          </label>
+          <span id="sheetsLastSyncText" class="text-xs font-semibold text-[#047857]">Status sedia</span>
+        </div>
+      </div>
+
+      <!-- Butang Tindakan Push, Pull, Pulih 29 Rekod Asal & Putuskan -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" onclick="pushToGoogleSheets()" class="sheets-pill rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold">
+          Simpan &amp; Hantar Data (Push)
+        </button>
+        <button type="button" onclick="pullFromGoogleSheets()" class="btn-burgundy rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold">
+          Tarik dari Sheets (Pull)
+        </button>
+        <button type="button" onclick="restoreDefault29Students()" class="btn-soft rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold">
+          Pulih 29 Rekod Asal
+        </button>
+        <button type="button" onclick="disconnectGoogleSheets()" class="rounded-full bg-[#fbf0ee] hover:bg-[#f4dfdb] border border-[#ebd0cb] text-[#61231f] px-4 py-2.5 text-xs sm:text-sm font-bold transition">
+          Putuskan
+        </button>
+      </div>
+
+      <!-- Kod Google Apps Script (doPost & doGet) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#1e293b]">Kod Google Apps Script (doPost &amp; doGet)</span>
+          <button type="button" onclick="copyAppsScriptCode()" class="btn-soft rounded-full px-3 py-1 text-xs font-bold">
+            Salin Kod Script
+          </button>
+        </div>
+        <pre id="appsScriptCodeBlock" class="rounded-2xl bg-[#1e293b] text-[#f8fafc] p-4 text-[11px] sm:text-xs overflow-x-auto leading-relaxed font-mono"><code>const YEARS = ['2027', '2028', '2029', '2030'];
+
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const payload = {
+      ok: true,
+      studentsByYear: {},
+      uniformStock: { Boy: { XS: 0, S: 0, M: 0, L: 0 }, Girl: { XS: 0, S: 0, M: 0, L: 0 } },
+      extraChecklist: []
+    };
+
+    YEARS.forEach(yr =&gt; {
+      const sheetName = 'Villa_Putra_' + yr;
+      const sh = ss.getSheetByName(sheetName);
+      payload.studentsByYear[yr] = sh ? readStudentsSheet_(sh) : [];
+    });
+
+    const metaSheet = ss.getSheetByName('Villa_Putra_Meta');
+    if (metaSheet &amp;&amp; metaSheet.getLastRow() &gt;= 2) {
+      const raw = metaSheet.getRange(2, 1).getValue();
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed.uniformStock) payload.uniformStock = parsed.uniformStock;
+        if (Array.isArray(parsed.extraChecklist)) payload.extraChecklist = parsed.extraChecklist;
+      }
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify(payload))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents || '{}');
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const studentsByYear = body.studentsByYear || {};
+
+    YEARS.forEach(yr =&gt; {
+      const sheetName = 'Villa_Putra_' + yr;
+      let sh = ss.getSheetByName(sheetName);
+      if (!sh) sh = ss.insertSheet(sheetName);
+      writeStudentsSheet_(sh, studentsByYear[yr] || []);
+    });
+
+    let metaSheet = ss.getSheetByName('Villa_Putra_Meta');
+    if (!metaSheet) metaSheet = ss.insertSheet('Villa_Putra_Meta');
+    metaSheet.clear();
+    metaSheet.getRange(1, 1, 1, 2).setValues([['payload_json', 'updated_at']]);
+    metaSheet.getRange(2, 1, 1, 2).setValues([[
+      JSON.stringify({
+        uniformStock: body.uniformStock || {},
+        extraChecklist: body.extraChecklist || []
+      }),
+      new Date().toISOString()
+    ]]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, syncedAt: new Date().toISOString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function readStudentsSheet_(sh) {
+  const values = sh.getDataRange().getValues();
+  if (values.length &lt;= 1) return [];
+  const headers = values[0];
+  const rows = [];
+  for (let i = 1; i &lt; values.length; i++) {
+    const row = values[i];
+    if (!row[1]) continue;
+    const checklist = {};
+    for (let c = 9; c &lt; headers.length; c++) {
+      checklist[headers[c]] = Boolean(row[c]);
+    }
+    rows.push({
+      id: row[0] || (Date.now() + i),
+      name: String(row[1] || ''),
+      age: Number(row[2] || 3),
+      gender: String(row[3] || 'Lelaki'),
+      shirtSize: String(row[4] || ''),
+      package: String(row[5] || 'Tadika Sahaja'),
+      status: String(row[6] || 'Pelajar Baru'),
+      telIbu: String(row[7] || ''),
+      telAyah: String(row[8] || ''),
+      checklist
+    });
+  }
+  return rows;
+}
+
+function writeStudentsSheet_(sh, list) {
+  const extraKeys = new Set();
+  list.forEach(s =&gt; {
+    Object.keys(s.checklist || {}).forEach(k =&gt; extraKeys.add(k));
+  });
+  const baseHeaders = ['ID', 'Nama Pelajar', 'Umur', 'Jantina', 'Saiz Baju', 'Pakej', 'Status', 'No Tel Ibu', 'No Tel Ayah'];
+  const allHeaders = baseHeaders.concat(Array.from(extraKeys));
+
+  sh.clear();
+  sh.getRange(1, 1, 1, allHeaders.length).setValues([allHeaders]);
+
+  if (!list.length) return;
+  const matrix = list.map((s, idx) =&gt; {
+    const base = [
+      s.id || (idx + 1),
+      s.name || '',
+      s.age || 3,
+      s.gender || 'Lelaki',
+      s.shirtSize || '',
+      s.package || 'Tadika Sahaja',
+      s.status || 'Pelajar Baru',
+      s.telIbu || '',
+      s.telAyah || ''
+    ];
+    const checks = Array.from(extraKeys).map(k =&gt; Boolean((s.checklist || {})[k]));
+    return base.concat(checks);
+  });
+  sh.getRange(2, 1, matrix.length, allHeaders.length).setValues(matrix);
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       JAVASCRIPT: PENYIMPANAN SELAMAT, DATA AWAL & LOGIK APLIKASI
+       ======================================================================= -->
+  <script>
+    /* =======================================================================
+       1. PENYIMPANAN SELAMAT (safeStorage DENGAN SANDARAN MEMORI)
+       ======================================================================= */
+    const memoryFallbackStorage = {};
+
+    const safeStorage = {
+      getItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return Object.prototype.hasOwnProperty.call(memoryFallbackStorage, key)
+            ? memoryFallbackStorage[key]
+            : null;
+        }
+      },
+      setItem(key, value) {
+        const strVal = String(value);
+        try {
+          window.localStorage.setItem(key, strVal);
+        } catch (err) {
+          memoryFallbackStorage[key] = strVal;
+        }
+      },
+      removeItem(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (err) {
+          delete memoryFallbackStorage[key];
+        }
+      }
+    };
+
+    /* =======================================================================
+       2. KONFIGURASI, CHECKLIST ASAS & 29 REKOD PELAJAR AWAL (SESI 2027)
+       ======================================================================= */
+    const STORAGE_KEY = 'alfaqeh_kidz_vp_2027_2030_v1';
+    const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzqGOyYyiQ8DzfvHGeGwF9eP063tGMTntlxZ6VXKgF2n8ZRjlNGZHRfc_mpdyyg6NRc/exec';
+    const YEARS = ['2027', '2028', '2029', '2030'];
+    const SIZES = ['XS', 'S', 'M', 'L'];
+
+    const BASE_CHECKLIST_ITEMS = [
+      'Dah add group WS',
+      'Dah ambil baju',
+      'Dah ambil Set Roketkidz',
+      'Uniform free',
+      'Tak nak baju uniform'
+    ];
+
+    function createEmptyStock() {
+      return {
+        Boy: { XS: 0, S: 0, M: 0, L: 0 },
+        Girl: { XS: 0, S: 0, M: 0, L: 0 }
+      };
+    }
+
+    function createDefaultChecklist(doneMap = {}) {
+      const obj = {};
+      BASE_CHECKLIST_ITEMS.forEach(item => {
+        obj[item] = Boolean(doneMap[item]);
+      });
+      return obj;
+    }
+
+    function buildInitial29Students2027() {
+      const raw = [
+        // Umur 3 Tahun (2 Orang — Tadika dan Transit, Pelajar Baru)
+        { name: 'MUHAMMAD ANAS ZAHRIN BIN MUHAMMAD AMIN', age: 3, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'XS', bajuDone: false },
+        { name: 'MUHAMMAD LUQMAN HAKIM BIN MUHAMMAD AMRI FIRDAUS', age: 3, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'XS', bajuDone: true },
+
+        // Umur 4 Tahun (5 Orang — Pelajar Baru)
+        { name: 'BUNGA AYRA AMYSHA BINTI MUHAMMAD FAHMI', age: 4, gender: 'Perempuan', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'S', bajuDone: true },
+        { name: 'MUHAMMAD ILYAS BIN MUHAMMAD FAHMI', age: 4, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'S', bajuDone: true },
+        { name: 'MUHAMMAD RAYYAN MIKHAIL BIN MOHD FAIZAL', age: 4, gender: 'Lelaki', package: 'Tadika Sahaja', status: 'Pelajar Baru', shirtSize: 'S', bajuDone: false },
+        { name: 'NUR AISYAH HUMAIRA BINTI AHMAD ZAKI', age: 4, gender: 'Perempuan', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'S', bajuDone: false },
+        { name: 'MUHAMMAD AMMAR HARITH BIN MOHD HAFIZ', age: 4, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'S', bajuDone: false },
+
+        // Umur 5 Tahun (16 Orang)
+        { name: 'AIYASH HAZIQ BIN HERLIMAN', age: 5, gender: 'Lelaki', package: 'Tadika Sahaja', status: 'Pelajar Lama', shirtSize: 'M', bajuDone: false },
+        { name: 'KHALISH FATHAN BIN KHAIRUL FAIQ', age: 5, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Lama', shirtSize: 'M', bajuDone: false },
+        { name: 'AYNA ZUHAILA BINTI AMIRUL RASHID', age: 5, gender: 'Perempuan', package: 'Tadika dan Transit', status: 'Pelajar Lama', shirtSize: 'M', bajuDone: false },
+        { name: 'MUHAMMAD ADLI BIN ADIB MUQRI', age: 5, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Lama', shirtSize: 'M', bajuDone: false },
+        { name: "MUHAMMAD MUA'DZ MUZAMMIL BIN MOHAMAD EFFANDI", age: 5, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Lama', shirtSize: 'M', bajuDone: false },
+        { name: 'MUHAMMAD ARIF MIRZA BIN MOHD. ABD. WAHID', age: 5, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Lama', shirtSize: 'M', bajuDone: false },
+        { name: 'NUR ZARA HAFIYA BINTI MOHD ARIFFIN', age: 5, gender: 'Perempuan', package: 'Tadika dan Transit', status: 'Pelajar Lama', shirtSize: 'M', bajuDone: false },
+        { name: 'SYAZWI ALI BIN MOHD SHAH RIZAL', age: 5, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Lama', shirtSize: 'M', bajuDone: false },
+        { name: 'WAN MUHAMMAD AQEEL BIN WAN MOHD FADZLI', age: 5, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'M', bajuDone: true },
+        { name: 'MUHAMMAD UMAR AL-FATEH BIN MOHD RIDZUAN', age: 5, gender: 'Lelaki', package: 'Tadika Sahaja', status: 'Pelajar Baru', shirtSize: 'M', bajuDone: false },
+        { name: 'NUR IMAN SAFIYYAH BINTI MOHD SYAFIQ', age: 5, gender: 'Perempuan', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'M', bajuDone: false },
+        { name: 'MUHAMMAD DANISH IRFAN BIN AHMAD FARID', age: 5, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'M', bajuDone: false },
+        { name: 'SITI KHADIJAH BINTI ABDUL RAHMAN', age: 5, gender: 'Perempuan', package: 'Tadika Sahaja', status: 'Pelajar Baru', shirtSize: 'M', bajuDone: false },
+        { name: 'MUHAMMAD HARRAZ ZIQRI BIN MOHD NIZAM', age: 5, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'M', bajuDone: false },
+        { name: 'NUR ALISHA SOFIA BINTI KAMARULZAMAN', age: 5, gender: 'Perempuan', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'M', bajuDone: false },
+        { name: 'ADAM HARITH BIN MOHD AZLAN', age: 5, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Baru', shirtSize: 'M', bajuDone: false },
+
+        // Umur 6 Tahun (6 Orang)
+        { name: 'NUR HUMAIRA ARISSA BINTI HARIZUDDIN', age: 6, gender: 'Perempuan', package: 'Tadika Sahaja', status: 'Pelajar Lama', shirtSize: 'L', bajuDone: false },
+        { name: 'MUHAMMAD AQIL ZAFRAN BIN MOHD ZULKIFLI', age: 6, gender: 'Lelaki', package: 'Tadika dan Transit', status: 'Pelajar Lama', shirtSize: 'L', bajuDone: false },
+        { name: 'PUTERI NUR DAMIA BINTI MOHD HAFIZUDDIN', age: 6, gender: 'Perempuan', package: 'Tadika dan Transit', status: 'Pelajar Lama', shirtSize: 'L', bajuDone: false },
+        { name: 'MUHAMMAD RAYQAL ISKANDAR BIN AHMAD SHAH', age: 6, gender: 'Lelaki', package: 'Tadika Sahaja', status: 'Pelajar Lama', shirtSize: 'L', bajuDone: false },
+        { name: 'NUR QALESYA AMANI BINTI MOHD ROZI', age: 6, gender: 'Perempuan', package: 'Tadika dan Transit', status: 'Pelajar Lama', shirtSize: 'L', bajuDone: false },
+        { name: 'MUHAMMAD FIRASH MIKAIL BIN MOHD AZRI', age: 6, gender: 'Lelaki', package: 'Tadika Sahaja', status: 'Pelajar Baru', shirtSize: 'L', bajuDone: false }
+      ];
+
+      return raw.map((item, idx) => ({
+        id: 202700 + idx + 1,
+        name: item.name,
+        age: item.age,
+        gender: item.gender,
+        shirtSize: item.shirtSize,
+        package: item.package,
+        status: item.status,
+        telIbu: '',
+        telAyah: '',
+        checklist: createDefaultChecklist({ 'Dah ambil baju': item.bajuDone })
+      }));
+    }
+
+    function createInitialState() {
+      return {
+        currentView: 'dashboard',
+        selectedYear: '2027',
+        ageChartMode: 'gender',
+        vpAgeFilter: 'ALL',
+        vpChecklistOrGenderFilter: 'ALL',
+        studentsByYear: {
+          '2027': buildInitial29Students2027(),
+          '2028': [],
+          '2029': [],
+          '2030': []
+        },
+        uniformStock: createEmptyStock(),
+        extraChecklist: [],
+        sheets: {
+          url: DEFAULT_SHEETS_URL,
+          autoSync: true,
+          connected: true,
+          lastSync: ''
+        }
+      };
+    }
+
+    let appState = loadAppState();
+
+    function loadAppState() {
+      const initial = createInitialState();
+      try {
+        const raw = safeStorage.getItem(STORAGE_KEY);
+        if (!raw) return initial;
+        const parsed = JSON.parse(raw);
+
+        const merged = {
+          ...initial,
+          ...parsed,
+          studentsByYear: {
+            '2027': Array.isArray(parsed.studentsByYear?.['2027']) ? parsed.studentsByYear['2027'] : initial.studentsByYear['2027'],
+            '2028': Array.isArray(parsed.studentsByYear?.['2028']) ? parsed.studentsByYear['2028'] : [],
+            '2029': Array.isArray(parsed.studentsByYear?.['2029']) ? parsed.studentsByYear['2029'] : [],
+            '2030': Array.isArray(parsed.studentsByYear?.['2030']) ? parsed.studentsByYear['2030'] : []
+          },
+          uniformStock: {
+            Boy: { XS: 0, S: 0, M: 0, L: 0, ...(parsed.uniformStock?.Boy || {}) },
+            Girl: { XS: 0, S: 0, M: 0, L: 0, ...(parsed.uniformStock?.Girl || {}) }
+          },
+          extraChecklist: Array.isArray(parsed.extraChecklist) ? parsed.extraChecklist : [],
+          sheets: {
+            ...initial.sheets,
+            ...(parsed.sheets || {}),
+            url: (parsed.sheets && parsed.sheets.url) ? parsed.sheets.url : DEFAULT_SHEETS_URL
+          }
+        };
+
+        // Pastikan setiap pelajar mempunyai semua kunci checklist asas & tambahan
+        const allItems = getAllChecklistItems(merged.extraChecklist);
+        YEARS.forEach(yr => {
+          merged.studentsByYear[yr] = merged.studentsByYear[yr].map(s => {
+            const nextChecklist = {};
+            allItems.forEach(k => {
+              nextChecklist[k] = Boolean(s.checklist && s.checklist[k]);
+            });
+            return {
+              ...s,
+              checklist: nextChecklist
+            };
+          });
+        });
+
+        return merged;
+      } catch (err) {
+        console.error('Ralat memuatkan data:', err);
+        return initial;
+      }
+    }
+
+    function persistState(triggerAutoSync = false) {
+      try {
+        safeStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Ralat menyimpan ke safeStorage:', err);
+      }
+      updateSheetsSyncBadge();
+      if (triggerAutoSync && appState.sheets.connected && appState.sheets.autoSync && appState.sheets.url) {
+        pushToGoogleSheets(true);
+      }
+    }
+
+    function getAllChecklistItems(extraList = appState.extraChecklist) {
+      return [...BASE_CHECKLIST_ITEMS, ...(extraList || [])];
+    }
+
+    /* =======================================================================
+       3. NOTIFIKASI (TOAST) & NAVIGASI
+       ======================================================================= */
+    let toastTimer = null;
+
+    function showToast(message, type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      const card = document.getElementById('toastCard');
+      const text = document.getElementById('toastMessage');
+      if (!banner || !card || !text) return;
+
+      card.className = 'rounded-2xl px-4 py-3 shadow-lg border flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold';
+      if (type === 'success') {
+        card.classList.add('bg-[#ecfdf5]', 'border-[#a7f3d0]', 'text-[#047857]');
+      } else if (type === 'error') {
+        card.classList.add('bg-[#fbf0ee]', 'border-[#ebd0cb]', 'text-[#61231f]');
+      } else {
+        card.classList.add('bg-[#fdf2f4]', 'border-[#ebd3d7]', 'text-[#5c1824]');
+      }
+
+      text.textContent = message;
+      banner.classList.remove('hidden');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        hideToast();
+      }, 3600);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toastBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function switchView(viewName) {
+      appState.currentView = viewName === 'villaputra' ? 'villaputra' : 'dashboard';
+      persistState(false);
+      renderAll();
+    }
+
+    function selectYear(yr) {
+      if (!YEARS.includes(String(yr))) return;
+      appState.selectedYear = String(yr);
+      persistState(false);
+      renderAll();
+    }
+
+    function goToVillaPutraChecklist() {
+      appState.currentView = 'villaputra';
+      persistState(false);
+      renderAll();
+      const target = document.getElementById('vpStockAndChecklistSection');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* =======================================================================
+       4. PENGIRAAN METRIK & LOGIK STOK BAJU AUTOMATIK
+       ======================================================================= */
+    function mapGenderToStockKey(gender) {
+      return gender === 'Perempuan' ? 'Girl' : 'Boy';
+    }
+
+    function inferShirtSizeByAge(age) {
+      const n = Number(age);
+      if (n <= 3) return 'XS';
+      if (n === 4) return 'S';
+      if (n === 5) return 'M';
+      return 'L';
+    }
+
+    function adjustUniformStockDelta(gender, size, delta) {
+      if (!size || !SIZES.includes(size)) return;
+      const stockGender = mapGenderToStockKey(gender);
+      const currentVal = Number(appState.uniformStock[stockGender]?.[size] || 0);
+      appState.uniformStock[stockGender][size] = Math.max(0, currentVal + Number(delta));
+    }
+
+    function computeYearMetrics(year) {
+      const students = appState.studentsByYear[year] || [];
+      const total = students.length;
+      const male = students.filter(s => s.gender === 'Lelaki').length;
+      const female = students.filter(s => s.gender === 'Perempuan').length;
+
+      const tadikaOnly = students.filter(s => s.package === 'Tadika Sahaja').length;
+      const tadikaTransit = students.filter(s => s.package === 'Tadika dan Transit').length;
+
+      const newStudents = students.filter(s => s.status === 'Pelajar Baru').length;
+      const oldStudents = students.filter(s => s.status === 'Pelajar Lama').length;
+
+      const items = getAllChecklistItems();
+      const totalChecks = total * items.length;
+      let doneChecks = 0;
+
+      const itemPendingCounts = {};
+      items.forEach(item => { itemPendingCounts[item] = 0; });
+
+      students.forEach(s => {
+        items.forEach(item => {
+          if (s.checklist && s.checklist[item]) {
+            doneChecks += 1;
+          } else {
+            itemPendingCounts[item] += 1;
+          }
+        });
+      });
+
+      const checklistPct = totalChecks > 0 ? Math.round((doneChecks / totalChecks) * 100) : 0;
+
+      return {
+        total,
+        male,
+        female,
+        tadikaOnly,
+        tadikaTransit,
+        newStudents,
+        oldStudents,
+        doneChecks,
+        totalChecks,
+        checklistPct,
+        itemPendingCounts
+      };
+    }
+
+    /* =======================================================================
+       5. RENDER HEADER, TAB TAHUN & PAPARAN DASHBOARD
+       ======================================================================= */
+    function renderHeaderAndYearTabs() {
+      const yearSelect = document.getElementById('headerYearDropdown');
+      if (yearSelect) {
+        yearSelect.innerHTML = YEARS.map(yr => {
+          const count = (appState.studentsByYear[yr] || []).length;
+          const selectedAttr = appState.selectedYear === yr ? 'selected' : '';
+          return `<option value="${yr}" ${selectedAttr}>Sesi ${yr} (${count})</option>`;
+        }).join('');
+        yearSelect.value = appState.selectedYear;
+      }
+
+      const navDash = document.getElementById('navTabDashboard');
+      const navVp = document.getElementById('navTabVillaPutra');
+      if (navDash && navVp) {
+        if (appState.currentView === 'dashboard') {
+          navDash.className = 'bg-burgundy-gradient text-white rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all';
+          navVp.className = 'text-[#1e293b] hover:bg-[#fae4e8] rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all';
+        } else {
+          navVp.className = 'bg-burgundy-gradient text-white rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all';
+          navDash.className = 'text-[#1e293b] hover:bg-[#fae4e8] rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all';
+        }
+      }
+
+      document.querySelectorAll('.dashYearText, .vpYearText').forEach(el => {
+        el.textContent = appState.selectedYear;
+      });
+    }
+
+    function renderDashboard() {
+      const yr = appState.selectedYear;
+      const m = computeYearMetrics(yr);
+
+      const heroLine = document.getElementById('dashHeroStatsLine');
+      if (heroLine) {
+        heroLine.textContent = `${m.total} pelajar berdaftar (${m.male} Lelaki, ${m.female} Perempuan) • Checklist selesai ${m.checklistPct}% (${m.doneChecks}/${m.totalChecks}).`;
+      }
+
+      // 4 Kad KPI Gabungan
+      const kpiGrid = document.getElementById('dashKpiGrid');
+      if (kpiGrid) {
+        kpiGrid.innerHTML = `
+          <!-- Kad 1: Merlot (Jumlah Pelajar) -->
+          <div class="tone-merlot rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="tone-badge rounded-full px-3 py-1 text-xs font-bold">Jumlah Pelajar</span>
+              <span class="text-xs font-bold text-[#64748b]">Sesi ${yr}</span>
+            </div>
+            <p class="tone-title text-3xl font-bold my-3">${m.total}</p>
+            <div class="flex items-center gap-2 text-xs font-bold">
+              <span class="rounded-full bg-white/80 px-2.5 py-1 text-[#5c1824]">Lelaki: ${m.male}</span>
+              <span class="rounded-full bg-white/80 px-2.5 py-1 text-[#5c1824]">Perempuan: ${m.female}</span>
+            </div>
+          </div>
+
+          <!-- Kad 2: Rose (Pecahan Pakej) -->
+          <div class="tone-rose rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="tone-badge rounded-full px-3 py-1 text-xs font-bold">Pecahan Pakej</span>
+              <span class="text-xs font-bold text-[#64748b]">Program</span>
+            </div>
+            <div class="my-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#1e293b]">
+                <span>Tadika Sahaja</span>
+                <span class="tone-title text-base">${m.tadikaOnly}</span>
+              </div>
+              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#1e293b]">
+                <span>Tadika &amp; Transit</span>
+                <span class="tone-title text-base">${m.tadikaTransit}</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-[#64748b]">Cawangan Villa Putra</p>
+          </div>
+
+          <!-- Kad 3: Velvet (Status Kemasukan) -->
+          <div class="tone-velvet rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="tone-badge rounded-full px-3 py-1 text-xs font-bold">Status Kemasukan</span>
+              <span class="text-xs font-bold text-[#64748b]">Enrolmen</span>
+            </div>
+            <div class="my-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#1e293b]">
+                <span>Pelajar Baru</span>
+                <span class="tone-title text-base">${m.newStudents}</span>
+              </div>
+              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#1e293b]">
+                <span>Pelajar Lama</span>
+                <span class="tone-title text-base">${m.oldStudents}</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-[#64748b]">Sesi Akademik ${yr}</p>
+          </div>
+        `;
+      }
+
+      // Toggle Butang Mod Carta Umur
+      const btnGender = document.getElementById('chartModeGenderBtn');
+      const btnPkg = document.getElementById('chartModePackageBtn');
+      if (btnGender && btnPkg) {
+        if (appState.ageChartMode === 'gender') {
+          btnGender.className = 'bg-burgundy-gradient text-white rounded-full px-3 py-1 text-xs font-bold transition';
+          btnPkg.className = 'text-[#64748b] hover:text-[#1e293b] rounded-full px-3 py-1 text-xs font-bold transition';
+        } else {
+          btnPkg.className = 'bg-burgundy-gradient text-white rounded-full px-3 py-1 text-xs font-bold transition';
+          btnGender.className = 'text-[#64748b] hover:text-[#1e293b] rounded-full px-3 py-1 text-xs font-bold transition';
+        }
+      }
+
+      renderDashboardAgeChart(appState.studentsByYear[yr] || [], appState.ageChartMode);
+      renderDashboardMultiYearChart();
+    }
+
+    function setAgeChartMode(mode) {
+      appState.ageChartMode = mode === 'package' ? 'package' : 'gender';
+      persistState(false);
+      renderDashboard();
+    }
+
+    function renderDashboardAgeChart(students, mode) {
+      const container = document.getElementById('dashAgeChartContainer');
+      if (!container) return;
+
+      const ages = [3, 4, 5, 6];
+      const seriesA = mode === 'gender'
+        ? ages.map(a => students.filter(s => s.age === a && s.gender === 'Lelaki').length)
+        : ages.map(a => students.filter(s => s.age === a && s.package === 'Tadika Sahaja').length);
+      const seriesB = mode === 'gender'
+        ? ages.map(a => students.filter(s => s.age === a && s.gender === 'Perempuan').length)
+        : ages.map(a => students.filter(s => s.age === a && s.package === 'Tadika dan Transit').length);
+
+      const labelA = mode === 'gender' ? 'Lelaki' : 'Tadika Sahaja';
+      const labelB = mode === 'gender' ? 'Perempuan' : 'Tadika & Transit';
+      const maxVal = Math.max(4, ...seriesA, ...seriesB);
+
+      const width = 560;
+      const height = 230;
+      const padLeft = 36;
+      const padRight = 16;
+      const padTop = 20;
+      const padBottom = 36;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+      const groupW = plotW / ages.length;
+      const barW = Math.min(26, groupW * 0.28);
+
+      let gridLines = '';
+      for (let i = 0; i <= 4; i++) {
+        const val = Math.round((maxVal / 4) * i);
+        const y = padTop + plotH - (val / maxVal) * plotH;
+        gridLines += `
+          <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" />
+          <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">${val}</text>
+        `;
+      }
+
+      const barsSvg = ages.map((age, idx) => {
+        const centerX = padLeft + idx * groupW + groupW / 2;
+        const hA = (seriesA[idx] / maxVal) * plotH;
+        const hB = (seriesB[idx] / maxVal) * plotH;
+        const xA = centerX - barW - 3;
+        const xB = centerX + 3;
+        const yA = padTop + plotH - hA;
+        const yB = padTop + plotH - hB;
+
+        return `
+          <rect x="${xA}" y="${yA}" width="${barW}" height="${Math.max(0, hA)}" rx="6" fill="#882d3c" />
+          <text x="${xA + barW / 2}" y="${Math.max(14, yA - 5)}" text-anchor="middle" font-size="10" font-weight="700" fill="#5c1824">${seriesA[idx]}</text>
+
+          <rect x="${xB}" y="${yB}" width="${barW}" height="${Math.max(0, hB)}" rx="6" fill="#d97b8c" />
+          <text x="${xB + barW / 2}" y="${Math.max(14, yB - 5)}" text-anchor="middle" font-size="10" font-weight="700" fill="#661e2b">${seriesB[idx]}</text>
+
+          <text x="${centerX}" y="${height - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${age} Thn</text>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="flex items-center gap-4 text-xs font-bold mb-2">
+          <span class="inline-flex items-center gap-1.5 text-[#5c1824]">
+            <span class="w-3 h-3 rounded-sm bg-[#882d3c] inline-block"></span>${labelA}
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[#661e2b]">
+            <span class="w-3 h-3 rounded-sm bg-[#d97b8c] inline-block"></span>${labelB}
+          </span>
+        </div>
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto overflow-visible" role="img" aria-label="Carta pecahan umur">
+          ${gridLines}
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    function renderDashboardMultiYearChart() {
+      const container = document.getElementById('dashMultiYearChartContainer');
+      if (!container) return;
+
+      const counts = YEARS.map(yr => (appState.studentsByYear[yr] || []).length);
+      const maxVal = Math.max(10, ...counts);
+
+      const width = 560;
+      const height = 252;
+      const padLeft = 38;
+      const padRight = 16;
+      const padTop = 24;
+      const padBottom = 38;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+      const slotW = plotW / YEARS.length;
+      const barW = Math.min(54, slotW * 0.45);
+
+      let gridLines = '';
+      for (let i = 0; i <= 4; i++) {
+        const val = Math.round((maxVal / 4) * i);
+        const y = padTop + plotH - (val / maxVal) * plotH;
+        gridLines += `
+          <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" />
+          <text x="${padLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-weight="600">${val}</text>
+        `;
+      }
+
+      const barsSvg = YEARS.map((yr, idx) => {
+        const val = counts[idx];
+        const h = (val / maxVal) * plotH;
+        const cx = padLeft + idx * slotW + slotW / 2;
+        const x = cx - barW / 2;
+        const y = padTop + plotH - h;
+        const isSelected = yr === appState.selectedYear;
+        const fill = isSelected ? '#882d3c' : '#e4bec6';
+
+        return `
+          <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(0, h)}" rx="10" fill="${fill}" />
+          <text x="${cx}" y="${Math.max(14, y - 6)}" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1824">${val}</text>
+          <text x="${cx}" y="${height - 13}" text-anchor="middle" font-size="12" font-weight="700" fill="${isSelected ? '#882d3c' : '#1e293b'}">${yr}</text>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto overflow-visible" role="img" aria-label="Carta perbandingan enrolmen 2027-2030">
+          ${gridLines}
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    function filterVillaPutraByPendingChecklist(itemName) {
+      appState.currentView = 'villaputra';
+      appState.vpAgeFilter = 'ALL';
+      appState.vpChecklistOrGenderFilter = `PENDING:${itemName}`;
+      const pkgEl = document.getElementById('vpFilterPackage');
+      const stEl = document.getElementById('vpFilterStatus');
+      const searchEl = document.getElementById('vpSearchInput');
+      if (pkgEl) pkgEl.value = 'ALL';
+      if (stEl) stEl.value = 'ALL';
+      if (searchEl) searchEl.value = '';
+      persistState(false);
+      renderAll();
+    }
+
+    /* =======================================================================
+       6. RENDER PAPARAN VILLA PUTRA: KPI, STOK BAJU, CHECKLIST & SENARAI
+       ======================================================================= */
+    function renderVillaPutraView() {
+      const yr = appState.selectedYear;
+      const students = appState.studentsByYear[yr] || [];
+      const m = computeYearMetrics(yr);
+
+      // 4 Kad KPI Cawangan
+      const vpKpi = document.getElementById('vpKpiGrid');
+      if (vpKpi) {
+        vpKpi.innerHTML = `
+          <div class="tone-merlot rounded-3xl p-5">
+            <span class="tone-badge rounded-full px-3 py-1 text-xs font-bold">Jumlah Pelajar</span>
+            <p class="tone-title text-3xl font-bold my-2.5">${m.total}</p>
+            <p class="text-xs font-bold text-[#5c1824]">Lelaki: ${m.male} • Perempuan: ${m.female}</p>
+          </div>
+
+          <div class="tone-rose rounded-3xl p-5">
+            <span class="tone-badge rounded-full px-3 py-1 text-xs font-bold">Pakej Program</span>
+            <p class="tone-title text-lg font-bold mt-2.5">Tadika Sahaja: ${m.tadikaOnly}</p>
+            <p class="text-xs font-bold text-[#661e2b] mt-1">Tadika &amp; Transit: ${m.tadikaTransit}</p>
+          </div>
+
+          <div class="tone-velvet rounded-3xl p-5">
+            <span class="tone-badge rounded-full px-3 py-1 text-xs font-bold">Status Kemasukan</span>
+            <p class="tone-title text-lg font-bold mt-2.5">Pelajar Baru: ${m.newStudents}</p>
+            <p class="text-xs font-bold text-[#521422] mt-1">Pelajar Lama: ${m.oldStudents}</p>
+          </div>
+
+          <div class="tone-berry rounded-3xl p-5">
+            <div class="flex items-center justify-between">
+              <span class="tone-badge rounded-full px-3 py-1 text-xs font-bold">Checklist</span>
+              <span class="tone-title text-sm font-bold">${m.checklistPct}%</span>
+            </div>
+            <p class="tone-title text-2xl font-bold mt-2.5">${m.doneChecks} / ${m.totalChecks}</p>
+            <div class="w-full h-2 rounded-full bg-white/80 overflow-hidden mt-2">
+              <div class="h-full bg-burgundy-gradient rounded-full" style="width: ${m.checklistPct}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      renderUniformStockCards();
+      renderChecklistManager();
+      renderVpAgeTabs(students);
+      renderVpSecondaryFilterOptions();
+
+      // Tapisan senarai pelajar
+      const searchVal = (document.getElementById('vpSearchInput')?.value || '').trim().toLowerCase();
+      const pkgVal = document.getElementById('vpFilterPackage')?.value || 'ALL';
+      const statusVal = document.getElementById('vpFilterStatus')?.value || 'ALL';
+      const extraFilterVal = appState.vpChecklistOrGenderFilter || 'ALL';
+
+      const filtered = students.filter(s => {
+        if (appState.vpAgeFilter !== 'ALL' && Number(s.age) !== Number(appState.vpAgeFilter)) {
+          return false;
+        }
+        if (pkgVal !== 'ALL' && s.package !== pkgVal) {
+          return false;
+        }
+        if (statusVal !== 'ALL' && s.status !== statusVal) {
+          return false;
+        }
+        if (extraFilterVal !== 'ALL') {
+          if (extraFilterVal === 'GENDER:Lelaki' && s.gender !== 'Lelaki') return false;
+          if (extraFilterVal === 'GENDER:Perempuan' && s.gender !== 'Perempuan') return false;
+          if (extraFilterVal.startsWith('PENDING:')) {
+            const itemName = extraFilterVal.replace('PENDING:', '');
+            if (Boolean(s.checklist && s.checklist[itemName])) return false;
+          }
+          if (extraFilterVal.startsWith('DONE:')) {
+            const itemName = extraFilterVal.replace('DONE:', '');
+            if (!Boolean(s.checklist && s.checklist[itemName])) return false;
+          }
+        }
+        if (searchVal) {
+          const hay = `${s.name || ''} ${s.telIbu || ''} ${s.telAyah || ''}`.toLowerCase();
+          if (!hay.includes(searchVal)) return false;
+        }
+        return true;
+      });
+
+      const countText = document.getElementById('vpFilteredCountText');
+      if (countText) {
+        countText.textContent = `Memaparkan ${filtered.length} daripada ${students.length} pelajar (Sesi ${yr})`;
+      }
+
+      const activeBadge = document.getElementById('vpActiveFilterBadge');
+      if (activeBadge) {
+        const parts = [];
+        if (appState.vpAgeFilter !== 'ALL') parts.push(`${appState.vpAgeFilter} Tahun`);
+        if (pkgVal !== 'ALL') parts.push(pkgVal);
+        if (statusVal !== 'ALL') parts.push(statusVal);
+        if (extraFilterVal.startsWith('PENDING:')) parts.push(`Belum: ${extraFilterVal.replace('PENDING:', '')}`);
+        if (extraFilterVal.startsWith('DONE:')) parts.push(`Selesai: ${extraFilterVal.replace('DONE:', '')}`);
+        if (extraFilterVal.startsWith('GENDER:')) parts.push(extraFilterVal.replace('GENDER:', ''));
+        activeBadge.textContent = parts.length ? `Penapis: ${parts.join(' • ')}` : '';
+      }
+
+      renderDesktopStudentTable(filtered);
+      renderMobileStudentCards(filtered);
+      renderVpChartsAndCapacity(students);
+    }
+
+    function renderUniformStockCards() {
+      const container = document.getElementById('uniformStockCardsGrid');
+      if (!container) return;
+
+      const genders = [
+        { key: 'Boy', label: 'Boy (Lelaki)', toneClass: 'tone-merlot' },
+        { key: 'Girl', label: 'Girl (Perempuan)', toneClass: 'tone-rose' }
+      ];
+
+      container.innerHTML = genders.map(g => {
+        const totalForGender = SIZES.reduce((sum, sz) => sum + Number(appState.uniformStock[g.key]?.[sz] || 0), 0);
+        const sizeRows = SIZES.map(sz => {
+          const qty = Number(appState.uniformStock[g.key]?.[sz] || 0);
+          return `
+            <div class="flex items-center justify-between bg-white/90 rounded-xl px-3 py-2 border border-white">
+              <span class="text-xs font-bold text-[#1e293b] w-8">${sz}</span>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="adjustStockButton('${g.key}', '${sz}', -1)"
+                  class="w-7 h-7 rounded-full bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] text-[#882d3c] font-bold text-xs flex items-center justify-center transition"
+                  aria-label="Kurangkan stok ${g.key} saiz ${sz}"
+                >-</button>
+                <span class="min-w-[2rem] text-center text-xs sm:text-sm font-bold text-[#1e293b]">${qty}</span>
+                <button
+                  type="button"
+                  onclick="adjustStockButton('${g.key}', '${sz}', 1)"
+                  class="w-7 h-7 rounded-full bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] text-[#882d3c] font-bold text-xs flex items-center justify-center transition"
+                  aria-label="Tambah stok ${g.key} saiz ${sz}"
+                >+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="${g.toneClass} rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="tone-badge rounded-full px-3 py-0.5 text-xs font-bold">${g.label}</span>
+              <span class="tone-title text-xs font-bold">Jumlah: ${totalForGender} helai</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${sizeRows}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function adjustStockButton(gender, size, delta) {
+      adjustUniformStockDelta(gender, size, delta);
+      persistState(true);
+      renderUniformStockCards();
+    }
+
+    function handleStockFormSubmit(event) {
+      event.preventDefault();
+      const modeInput = document.querySelector('input[name="stockActionMode"]:checked');
+      const mode = modeInput ? modeInput.value : 'add';
+      const gender = document.getElementById('stockFormGender')?.value || 'Boy';
+      const size = document.getElementById('stockFormSize')?.value || 'XS';
+      const qty = Math.max(0, parseInt(document.getElementById('stockFormQty')?.value || '0', 10) || 0);
+
+      if (mode === 'set') {
+        appState.uniformStock[gender][size] = qty;
+        showToast(`Baki stok ${gender} saiz ${size} ditetapkan kepada ${qty} helai.`, 'success');
+      } else {
+        appState.uniformStock[gender][size] = Number(appState.uniformStock[gender][size] || 0) + qty;
+        showToast(`+${qty} helai ditambah ke stok ${gender} saiz ${size}.`, 'success');
+      }
+
+      persistState(true);
+      renderUniformStockCards();
+    }
+
+    function clearAllUniformStock() {
+      appState.uniformStock = createEmptyStock();
+      persistState(true);
+      renderUniformStockCards();
+      showToast('Semua stok baju uniform telah dikosongkan kepada 0 helai.', 'info');
+    }
+
+    function renderChecklistManager() {
+      const listEl = document.getElementById('checklistManagerList');
+      const badgeEl = document.getElementById('checklistItemCountBadge');
+      const allItems = getAllChecklistItems();
+
+      if (badgeEl) {
+        badgeEl.textContent = `${allItems.length} Item`;
+      }
+
+      if (!listEl) return;
+
+      listEl.innerHTML = allItems.map(item => {
+        const isExtra = appState.extraChecklist.includes(item);
+        return `
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-[#fdf2f4] border border-[#ebd3d7] px-3.5 py-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full ${isExtra ? 'bg-[#882d3c]' : 'bg-[#d97b8c]'} shrink-0"></span>
+              <span class="text-xs sm:text-sm font-semibold text-[#1e293b] truncate">${escapeHtml(item)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="rounded-full ${isExtra ? 'bg-[#f2d6dc] text-[#5c1824]' : 'bg-white text-[#64748b] border border-[#ebd3d7]'} px-2 py-0.5 text-[10px] font-bold">
+                ${isExtra ? 'Tambahan' : 'Asas'}
+              </span>
+              ${isExtra ? `
+                <button
+                  type="button"
+                  onclick="removeExtraChecklist('${escapeJs(item)}')"
+                  title="Buang item tambahan"
+                  class="rounded-full bg-[#fbf0ee] hover:bg-[#f4dfdb] border border-[#ebd0cb] text-[#61231f] px-2 py-0.5 text-[11px] font-bold"
+                >✕</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleAddExtraChecklist(event) {
+      event.preventDefault();
+      const input = document.getElementById('newExtraChecklistInput');
+      if (!input) return;
+
+      const cleanName = input.value.trim();
+      if (!cleanName) return;
+
+      const allItems = getAllChecklistItems();
+      const exists = allItems.some(x => x.toLowerCase() === cleanName.toLowerCase());
+      if (exists) {
+        showToast('Item checklist tersebut sudah wujud.', 'error');
+        return;
+      }
+
+      appState.extraChecklist.push(cleanName);
+      YEARS.forEach(yr => {
+        (appState.studentsByYear[yr] || []).forEach(s => {
+          if (!s.checklist) s.checklist = {};
+          s.checklist[cleanName] = false;
+        });
+      });
+
+      input.value = '';
+      persistState(true);
+      renderAll();
+      showToast(`Item checklist tambahan "${cleanName}" berjaya ditambah.`, 'success');
+    }
+
+    function removeExtraChecklist(itemName) {
+      appState.extraChecklist = appState.extraChecklist.filter(x => x !== itemName);
+      YEARS.forEach(yr => {
+        (appState.studentsByYear[yr] || []).forEach(s => {
+          if (s.checklist && Object.prototype.hasOwnProperty.call(s.checklist, itemName)) {
+            delete s.checklist[itemName];
+          }
+        });
+      });
+      if (appState.vpChecklistOrGenderFilter === `PENDING:${itemName}` || appState.vpChecklistOrGenderFilter === `DONE:${itemName}`) {
+        appState.vpChecklistOrGenderFilter = 'ALL';
+      }
+      persistState(true);
+      renderAll();
+      showToast(`Item tambahan "${itemName}" telah dibuang.`, 'info');
+    }
+
+    function renderVpAgeTabs(students) {
+      const container = document.getElementById('vpAgeTabsContainer');
+      if (!container) return;
+
+      const tabs = [
+        { key: 'ALL', label: 'Semua', count: students.length },
+        { key: '3', label: '3 Thn', count: students.filter(s => s.age === 3).length },
+        { key: '4', label: '4 Thn', count: students.filter(s => s.age === 4).length },
+        { key: '5', label: '5 Thn', count: students.filter(s => s.age === 5).length },
+        { key: '6', label: '6 Thn', count: students.filter(s => s.age === 6).length }
+      ];
+
+      container.innerHTML = tabs.map(t => {
+        const active = String(appState.vpAgeFilter) === t.key;
+        const cls = active
+          ? 'bg-burgundy-gradient text-white'
+          : 'btn-soft';
+        return `
+          <button type="button" onclick="setVpAgeFilter('${t.key}')" class="${cls} rounded-full px-3.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5">
+            <span>${t.label}</span>
+            <span class="${active ? 'bg-white/20 text-white' : 'bg-[#f2d6dc] text-[#5c1824]'} rounded-full px-2 py-0.2 text-[11px] font-bold">
+              ${t.count}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setVpAgeFilter(ageKey) {
+      appState.vpAgeFilter = ageKey;
+      persistState(false);
+      renderVillaPutraView();
+    }
+
+    function renderVpSecondaryFilterOptions() {
+      const sel = document.getElementById('vpFilterChecklistOrGender');
+      if (!sel) return;
+
+      const items = getAllChecklistItems();
+      const optionsHtml = [
+        `<option value="ALL">Jantina &amp; Checklist (Semua)</option>`,
+        `<option value="GENDER:Lelaki">Jantina: Lelaki</option>`,
+        `<option value="GENDER:Perempuan">Jantina: Perempuan</option>`,
+        ...items.map(it => `<option value="PENDING:${escapeAttr(it)}">Belum: ${escapeHtml(it)}</option>`),
+        ...items.map(it => `<option value="DONE:${escapeAttr(it)}">Selesai: ${escapeHtml(it)}</option>`)
+      ].join('');
+
+      sel.innerHTML = optionsHtml;
+      sel.value = appState.vpChecklistOrGenderFilter || 'ALL';
+      sel.onchange = () => {
+        appState.vpChecklistOrGenderFilter = sel.value;
+        persistState(false);
+        renderVillaPutraView();
+      };
+    }
+
+    function resetVillaPutraFilters() {
+      appState.vpAgeFilter = 'ALL';
+      appState.vpChecklistOrGenderFilter = 'ALL';
+      const searchEl = document.getElementById('vpSearchInput');
+      const pkgEl = document.getElementById('vpFilterPackage');
+      const stEl = document.getElementById('vpFilterStatus');
+      if (searchEl) searchEl.value = '';
+      if (pkgEl) pkgEl.value = 'ALL';
+      if (stEl) stEl.value = 'ALL';
+      persistState(false);
+      renderVillaPutraView();
+    }
+
+    /* =======================================================================
+       7. LENCANA NO. TELEFON (TEL: & + TAMBAH NO. TEL IBU / AYAH)
+       ======================================================================= */
+    function buildPhoneBadge(studentId, parentType, phoneNumber) {
+      const cleanPhone = String(phoneNumber || '').trim();
+      const parentLabel = parentType === 'ibu' ? 'Ibu' : 'Ayah';
+
+      if (cleanPhone) {
+        const digitsOnly = cleanPhone.replace(/[^+\d]/g, '');
+        return `
+          <a
+            href="tel:${escapeAttr(digitsOnly)}"
+            class="inline-flex items-center gap-1 rounded-full bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] text-[#5c1824] px-2.5 py-1 text-[11px] font-bold transition"
+            title="Hubungi ${parentLabel}"
+          >
+            <span>${parentLabel}:</span>
+            <span>${escapeHtml(cleanPhone)}</span>
+          </a>
+        `;
+      }
+
+      return `
+        <button
+          type="button"
+          onclick="promptAddPhone(${studentId}, '${parentType}')"
+          class="inline-flex items-center gap-1 rounded-full bg-white hover:bg-[#fdf2f4] border border-dashed border-[#dfb7c1] text-[#882d3c] px-2.5 py-1 text-[11px] font-bold transition"
+        >
+          <span>+ Tambah No. Tel ${parentLabel}</span>
+        </button>
+      `;
+    }
+
+    function promptAddPhone(studentId, parentType) {
+      const yr = appState.selectedYear;
+      const list = appState.studentsByYear[yr] || [];
+      const student = list.find(s => Number(s.id) === Number(studentId));
+      if (!student) return;
+
+      const label = parentType === 'ibu' ? 'Ibu' : 'Ayah';
+      const currentVal = parentType === 'ibu' ? (student.telIbu || '') : (student.telAyah || '');
+      const entered = window.prompt(`Masukkan No. Telefon ${label} untuk ${student.name}:`, currentVal);
+      if (entered === null) return;
+
+      const trimmed = entered.trim();
+      if (parentType === 'ibu') {
+        student.telIbu = trimmed;
+      } else {
+        student.telAyah = trimmed;
+      }
+
+      persistState(true);
+      renderVillaPutraView();
+      showToast(`No. Tel ${label} berjaya dikemas kini.`, 'success');
+    }
+
+    /* =======================================================================
+       8. JADUAL DESKTOP & KAD MUDAH ALIH (TANPA KOLUMN CHECKLIST)
+       ======================================================================= */
+    function renderDesktopStudentTable(students) {
+      const tbody = document.getElementById('desktopStudentTableBody');
+      if (!tbody) return;
+
+      if (!students.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-10 px-4 text-center text-sm text-[#64748b]">
+              Tiada rekod pelajar sepadan dengan penapis atau carian semasa.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = students.map((s, idx) => {
+        const sizeLabel = s.shirtSize
+          ? `<span class="inline-flex items-center rounded-full bg-[#fdf2f4] border border-[#ebd3d7] px-2 py-0.5 text-[11px] font-bold text-[#882d3c]">Saiz ${escapeHtml(s.shirtSize)}</span>`
+          : `<span class="text-[11px] text-[#64748b]">Tiada saiz</span>`;
+
+        const pkgBadge = s.package === 'Tadika dan Transit'
+          ? `<span class="inline-flex items-center rounded-full bg-[#f2d6dc] text-[#5c1824] px-2.5 py-0.5 text-[11px] font-bold">Tadika &amp; Transit</span>`
+          : `<span class="inline-flex items-center rounded-full bg-[#f5dce1] text-[#661e2b] px-2.5 py-0.5 text-[11px] font-bold">Tadika Sahaja</span>`;
+
+        const statusBadge = s.status === 'Pelajar Lama'
+          ? `<span class="inline-flex items-center rounded-full bg-[#eed2e0] text-[#571835] px-2.5 py-0.5 text-[11px] font-bold">Pelajar Lama</span>`
+          : `<span class="inline-flex items-center rounded-full bg-[#ecd0d7] text-[#521422] px-2.5 py-0.5 text-[11px] font-bold">Pelajar Baru</span>`;
+
+        return `
+          <tr class="hover:bg-[#fdf2f4]/70 transition-colors align-top">
+            <td class="py-3.5 px-4 font-bold text-[#64748b]">${idx + 1}</td>
+            <td class="py-3.5 px-4">
+              <p class="font-bold text-[#1e293b] leading-snug">${escapeHtml(s.name)}</p>
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                ${buildPhoneBadge(s.id, 'ibu', s.telIbu)}
+                ${buildPhoneBadge(s.id, 'ayah', s.telAyah)}
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="flex flex-col items-start gap-1">
+                <span class="text-xs font-bold text-[#1e293b]">${s.age} Tahun</span>
+                <span class="text-xs font-semibold text-[#64748b]">${escapeHtml(s.gender)}</span>
+                ${sizeLabel}
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="flex flex-col items-start gap-1.5">
+                ${pkgBadge}
+                ${statusBadge}
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center justify-center gap-1.5">
+                <button onclick="openEditStudentModal(${s.id})" class="btn-soft rounded-full px-3 py-1.5 text-xs font-bold" title="Sunting">
+                  Sunting
+                </button>
+                <button onclick="deleteStudent(${s.id})" class="rounded-full bg-[#fbf0ee] hover:bg-[#f4dfdb] border border-[#ebd0cb] text-[#61231f] px-2.5 py-1.5 text-xs font-bold transition" title="Padam">
+                  Padam
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderMobileStudentCards(students) {
+      const container = document.getElementById('mobileStudentCards');
+      if (!container) return;
+
+      if (!students.length) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-[#fdf2f4] border border-[#ebd3d7] p-6 text-center text-sm text-[#64748b]">
+            Tiada rekod pelajar sepadan dengan penapis atau carian semasa.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = students.map((s, idx) => {
+        const sizeLabel = s.shirtSize
+          ? `<span class="rounded-full bg-white border border-[#ebd3d7] px-2 py-0.5 text-[11px] font-bold text-[#882d3c]">Saiz ${escapeHtml(s.shirtSize)}</span>`
+          : '';
+
+        return `
+          <div class="rounded-2xl bg-white border border-[#f0dce0] p-4 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold text-[#882d3c]">#${idx + 1} • ${s.age} Tahun • ${escapeHtml(s.gender)}</span>
+                <h4 class="font-bold text-sm text-[#1e293b] leading-snug mt-0.5">${escapeHtml(s.name)}</h4>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openEditStudentModal(${s.id})" class="btn-soft rounded-full px-2.5 py-1 text-[11px] font-bold">Sunting</button>
+                <button onclick="deleteStudent(${s.id})" class="rounded-full bg-[#fbf0ee] border border-[#ebd0cb] text-[#61231f] px-2.5 py-1 text-[11px] font-bold">Padam</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-full bg-[#f2d6dc] text-[#5c1824] px-2.5 py-0.5 text-[11px] font-bold">${escapeHtml(s.package)}</span>
+              <span class="rounded-full bg-[#eed2e0] text-[#571835] px-2.5 py-0.5 text-[11px] font-bold">${escapeHtml(s.status)}</span>
+              ${sizeLabel}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${buildPhoneBadge(s.id, 'ibu', s.telIbu)}
+              ${buildPhoneBadge(s.id, 'ayah', s.telAyah)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderVpChartsAndCapacity(yearStudents) {
+      const svgContainer = document.getElementById('vpGenderAgeSvgContainer');
+      const capContainer = document.getElementById('vpAgeCapacityCards');
+      const ages = [3, 4, 5, 6];
+
+      if (svgContainer) {
+        const maleCounts = ages.map(a => yearStudents.filter(s => s.age === a && s.gender === 'Lelaki').length);
+        const femaleCounts = ages.map(a => yearStudents.filter(s => s.age === a && s.gender === 'Perempuan').length);
+        const maxVal = Math.max(4, ...maleCounts, ...femaleCounts);
+
+        const w = 520;
+        const h = 210;
+        const pL = 34;
+        const pR = 14;
+        const pT = 20;
+        const pB = 34;
+        const plotW = w - pL - pR;
+        const plotH = h - pT - pB;
+        const groupW = plotW / ages.length;
+        const barW = Math.min(24, groupW * 0.28);
+
+        let lines = '';
+        for (let i = 0; i <= 4; i++) {
+          const v = Math.round((maxVal / 4) * i);
+          const y = pT + plotH - (v / maxVal) * plotH;
+          lines += `
+            <line x1="${pL}" y1="${y}" x2="${w - pR}" y2="${y}" stroke="#f0dce0" stroke-dasharray="4 4" />
+            <text x="${pL - 7}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b" font-weight="700">${v}</text>
+          `;
+        }
+
+        const bars = ages.map((age, idx) => {
+          const cx = pL + idx * groupW + groupW / 2;
+          const hM = (maleCounts[idx] / maxVal) * plotH;
+          const hF = (femaleCounts[idx] / maxVal) * plotH;
+          const xM = cx - barW - 3;
+          const xF = cx + 3;
+          const yM = pT + plotH - hM;
+          const yF = pT + plotH - hF;
+
+          return `
+            <rect x="${xM}" y="${yM}" width="${barW}" height="${Math.max(0, hM)}" rx="6" fill="#882d3c" />
+            <text x="${xM + barW / 2}" y="${Math.max(12, yM - 4)}" text-anchor="middle" font-size="10" font-weight="700" fill="#5c1824">${maleCounts[idx]}</text>
+            <rect x="${xF}" y="${yF}" width="${barW}" height="${Math.max(0, hF)}" rx="6" fill="#e4bec6" />
+            <text x="${xF + barW / 2}" y="${Math.max(12, yF - 4)}" text-anchor="middle" font-size="10" font-weight="700" fill="#661e2b">${femaleCounts[idx]}</text>
+            <text x="${cx}" y="${h - 11}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${age} Tahun</text>
+          `;
+        }).join('');
+
+        svgContainer.innerHTML = `
+          <div class="flex items-center gap-4 text-xs font-bold mb-2">
+            <span class="inline-flex items-center gap-1.5 text-[#5c1824]"><span class="w-3 h-3 rounded-sm bg-[#882d3c]"></span>Lelaki</span>
+            <span class="inline-flex items-center gap-1.5 text-[#661e2b]"><span class="w-3 h-3 rounded-sm bg-[#e4bec6]"></span>Perempuan</span>
+          </div>
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">${lines}${bars}</svg>
+        `;
+      }
+
+      if (capContainer) {
+        const tones = ['tone-merlot', 'tone-rose', 'tone-velvet', 'tone-berry'];
+        capContainer.innerHTML = ages.map((age, idx) => {
+          const grp = yearStudents.filter(s => s.age === age);
+          const transit = grp.filter(s => s.package === 'Tadika dan Transit').length;
+          const baru = grp.filter(s => s.status === 'Pelajar Baru').length;
+          return `
+            <div class="${tones[idx]} rounded-2xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="tone-badge rounded-full px-2.5 py-0.5 text-xs font-bold">${age} Tahun</span>
+                <span class="tone-title text-lg font-bold">${grp.length} pelajar</span>
+              </div>
+              <p class="text-[11px] font-semibold text-[#64748b] mt-2">
+                Transit: ${transit} • Baru: ${baru}
+              </p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    /* =======================================================================
+       9. BORANG MODAL TAMBAH / SUNTING PELAJAR & PADAM (AUTO-STOK)
+       ======================================================================= */
+    function renderModalChecklistInputs(checkedMap = {}) {
+      const container = document.getElementById('modalChecklistContainer');
+      if (!container) return;
+
+      const items = getAllChecklistItems();
+      container.innerHTML = items.map((item, idx) => {
+        const isChecked = Boolean(checkedMap[item]);
+        const inputId = `modalChk_${idx}`;
+        return `
+          <label for="${inputId}" class="flex items-center gap-2 rounded-xl bg-white border border-[#ebd3d7] px-3 py-2 cursor-pointer text-xs font-semibold text-[#1e293b]">
+            <input id="${inputId}" type="checkbox" data-checklist-item="${escapeAttr(item)}" ${isChecked ? 'checked' : ''} class="w-4 h-4 accent-[#882d3c] rounded" />
+            <span class="truncate">${escapeHtml(item)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function openAddStudentModal() {
+      document.getElementById('studentModalTitle').textContent = 'Tambah Pelajar Baharu';
+      document.getElementById('editStudentId').value = '';
+      document.getElementById('studentName').value = '';
+      document.getElementById('studentYear').value = appState.selectedYear;
+      document.getElementById('studentAge').value = '3';
+      document.getElementById('studentGender').value = 'Lelaki';
+      document.getElementById('studentShirtSize').value = inferShirtSizeByAge(3);
+      document.getElementById('studentPackage').value = 'Tadika Sahaja';
+      document.getElementById('studentStatus').value = 'Pelajar Baru';
+      document.getElementById('studentTelIbu').value = '';
+      document.getElementById('studentTelAyah').value = '';
+
+      const emptyMap = {};
+      getAllChecklistItems().forEach(k => { emptyMap[k] = false; });
+      renderModalChecklistInputs(emptyMap);
+
+      document.getElementById('studentModal').classList.remove('hidden');
+    }
+
+    function openEditStudentModal(studentId) {
+      const yr = appState.selectedYear;
+      const list = appState.studentsByYear[yr] || [];
+      const s = list.find(item => Number(item.id) === Number(studentId));
+      if (!s) return;
+
+      document.getElementById('studentModalTitle').textContent = 'Sunting Maklumat Pelajar';
+      document.getElementById('editStudentId').value = String(s.id);
+      document.getElementById('studentName').value = s.name || '';
+      document.getElementById('studentYear').value = yr;
+      document.getElementById('studentAge').value = String(s.age || 3);
+      document.getElementById('studentGender').value = s.gender || 'Lelaki';
+      document.getElementById('studentShirtSize').value = s.shirtSize || inferShirtSizeByAge(s.age || 3);
+      document.getElementById('studentPackage').value = s.package || 'Tadika Sahaja';
+      document.getElementById('studentStatus').value = s.status || 'Pelajar Baru';
+      document.getElementById('studentTelIbu').value = s.telIbu || '';
+      document.getElementById('studentTelAyah').value = s.telAyah || '';
+
+      renderModalChecklistInputs(s.checklist || {});
+      document.getElementById('studentModal').classList.remove('hidden');
+    }
+
+    function closeStudentModal() {
+      const modal = document.getElementById('studentModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function applyAutoShirtSize() {
+      const ageVal = document.getElementById('studentAge')?.value || '3';
+      const sizeEl = document.getElementById('studentShirtSize');
+      if (sizeEl) {
+        sizeEl.value = inferShirtSizeByAge(ageVal);
+      }
+    }
+
+    function onStudentAgeOrGenderChange() {
+      // Tidak menimpa saiz jika pengguna sudah memilih secara manual kecuali semasa tambah baru
+      const isEdit = Boolean(document.getElementById('editStudentId')?.value);
+      if (!isEdit) {
+        applyAutoShirtSize();
+      }
+    }
+
+    function handleSaveStudent(event) {
+      event.preventDefault();
+
+      const editIdVal = document.getElementById('editStudentId').value;
+      const targetYear = document.getElementById('studentYear').value || appState.selectedYear;
+      const name = document.getElementById('studentName').value.trim().toUpperCase();
+      const age = parseInt(document.getElementById('studentAge').value, 10) || 3;
+      const gender = document.getElementById('studentGender').value || 'Lelaki';
+      const shirtSize = document.getElementById('studentShirtSize').value || '';
+      const pkg = document.getElementById('studentPackage').value || 'Tadika Sahaja';
+      const status = document.getElementById('studentStatus').value || 'Pelajar Baru';
+      const telIbu = document.getElementById('studentTelIbu').value.trim();
+      const telAyah = document.getElementById('studentTelAyah').value.trim();
+
+      if (!name) return;
+
+      const newChecklist = {};
+      document.querySelectorAll('#modalChecklistContainer [data-checklist-item]').forEach(cb => {
+        const key = cb.getAttribute('data-checklist-item');
+        newChecklist[key] = Boolean(cb.checked);
+      });
+
+      const newBajuDone = Boolean(newChecklist['Dah ambil baju']);
+
+      if (editIdVal) {
+        const sourceYear = appState.selectedYear;
+        const sourceList = appState.studentsByYear[sourceYear] || [];
+        const idx = sourceList.findIndex(item => Number(item.id) === Number(editIdVal));
+        if (idx === -1) return;
+
+        const oldStudent = sourceList[idx];
+        const oldBajuDone = Boolean(oldStudent.checklist && oldStudent.checklist['Dah ambil baju']);
+
+        // Auto-tolak / Auto-tambah stok baju apabila status "Dah ambil baju" atau saiz/jantina berubah
+        if (oldBajuDone && !newBajuDone) {
+          adjustUniformStockDelta(oldStudent.gender, oldStudent.shirtSize, 1);
+        } else if (!oldBajuDone && newBajuDone) {
+          adjustUniformStockDelta(gender, shirtSize, -1);
+        } else if (oldBajuDone && newBajuDone) {
+          if (oldStudent.gender !== gender || oldStudent.shirtSize !== shirtSize) {
+            adjustUniformStockDelta(oldStudent.gender, oldStudent.shirtSize, 1);
+            adjustUniformStockDelta(gender, shirtSize, -1);
+          }
+        }
+
+        const updatedRecord = {
+          ...oldStudent,
+          name,
+          age,
+          gender,
+          shirtSize,
+          package: pkg,
+          status,
+          telIbu,
+          telAyah,
+          checklist: newChecklist
+        };
+
+        // Keluarkan dari tahun lama dan masukkan ke tahun sasaran
+        sourceList.splice(idx, 1);
+        if (!appState.studentsByYear[targetYear]) appState.studentsByYear[targetYear] = [];
+        appState.studentsByYear[targetYear].push(updatedRecord);
+
+        showToast(`Rekod "${name}" berjaya dikemas kini.`, 'success');
+      } else {
+        if (newBajuDone) {
+          adjustUniformStockDelta(gender, shirtSize, -1);
+        }
+
+        const newRecord = {
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          name,
+          age,
+          gender,
+          shirtSize,
+          package: pkg,
+          status,
+          telIbu,
+          telAyah,
+          checklist: newChecklist
+        };
+
+        if (!appState.studentsByYear[targetYear]) appState.studentsByYear[targetYear] = [];
+        appState.studentsByYear[targetYear].push(newRecord);
+        showToast(`Pelajar "${name}" berjaya ditambah ke Sesi ${targetYear}.`, 'success');
+      }
+
+      appState.selectedYear = targetYear;
+      closeStudentModal();
+      persistState(true);
+      renderAll();
+    }
+
+    function deleteStudent(studentId) {
+      const yr = appState.selectedYear;
+      const list = appState.studentsByYear[yr] || [];
+      const idx = list.findIndex(s => Number(s.id) === Number(studentId));
+      if (idx === -1) return;
+
+      const target = list[idx];
+      // Jika pelajar sudah ambil baju, auto-tambah 1 helai semula ke stok
+      if (target.checklist && target.checklist['Dah ambil baju']) {
+        adjustUniformStockDelta(target.gender, target.shirtSize, 1);
+      }
+
+      list.splice(idx, 1);
+      persistState(true);
+      renderAll();
+      showToast(`Rekod "${target.name}" telah dipadam.`, 'info');
+    }
+
+    /* =======================================================================
+       10. EKSPORT CSV (UTF-8 BOM) MENGIKUT TAHUN SEMASA
+       ======================================================================= */
+    function exportCsvCurrentYear() {
+      const yr = appState.selectedYear;
+      const students = appState.studentsByYear[yr] || [];
+      const items = getAllChecklistItems();
+
+      const headers = [
+        'Bil',
+        'Nama Pelajar',
+        'Sesi',
+        'Umur',
+        'Jantina',
+        'Saiz Baju',
+        'Pakej Program',
+        'Status Kemasukan',
+        'No. Tel Ibu',
+        'No. Tel Ayah',
+        ...items
+      ];
+
+      const rows = students.map((s, idx) => {
+        const checkCols = items.map(it => (s.checklist && s.checklist[it]) ? 'Ya' : 'Tidak');
+        return [
+          idx + 1,
+          s.name || '',
+          yr,
+          s.age || '',
+          s.gender || '',
+          s.shirtSize || '',
+          s.package || '',
+          s.status || '',
+          s.telIbu || '',
+          s.telAyah || '',
+          ...checkCols
+        ];
+      });
+
+      const escapeCsv = val => {
+        const str = String(val ?? '');
+        return `"${str.replace(/"/g, '""')}"`;
+      };
+
+      const csvContent = '\uFEFF' + [headers, ...rows].map(r => r.map(escapeCsv).join(',')).join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Villa_Putra_Pelajar_${yr}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(`Fail CSV Sesi ${yr} (${students.length} rekod) telah dimuat turun.`, 'success');
+    }
+
+    /* =======================================================================
+       11. INTEGRASI GOOGLE SHEETS (AUTO-SYNC 2-HALA)
+       ======================================================================= */
+    function updateSheetsSyncBadge() {
+      const dDot = document.getElementById('desktopSyncDot');
+      const dLabel = document.getElementById('desktopSyncLabel');
+      const mDot = document.getElementById('mobileSyncDot');
+      const lastSyncEl = document.getElementById('sheetsLastSyncText');
+
+      const connected = Boolean(appState.sheets.connected && appState.sheets.url);
+      if (dDot) dDot.className = `w-2.5 h-2.5 rounded-full ${connected ? 'bg-[#10b981]' : 'bg-[#94a3b8]'}`;
+      if (mDot) mDot.className = `w-2 h-2 rounded-full ${connected ? 'bg-[#10b981]' : 'bg-[#94a3b8]'}`;
+      if (dLabel) {
+        dLabel.textContent = connected
+          ? (appState.sheets.autoSync ? 'Google Sheets • Auto-Sync' : 'Google Sheets • Disambung')
+          : 'Google Sheets • Terputus';
+      }
+      if (lastSyncEl) {
+        lastSyncEl.textContent = appState.sheets.lastSync
+          ? `Terakhir diselaraskan: ${appState.sheets.lastSync}`
+          : (connected ? 'Sedia untuk diselaraskan' : 'Sambungan diputuskan');
+      }
+    }
+
+    function openSheetsModal() {
+      const urlInput = document.getElementById('sheetsWebAppUrl');
+      const autoCb = document.getElementById('sheetsAutoSyncCheckbox');
+      if (urlInput) urlInput.value = appState.sheets.url || DEFAULT_SHEETS_URL;
+      if (autoCb) autoCb.checked = Boolean(appState.sheets.autoSync);
+      updateSheetsSyncBadge();
+      document.getElementById('sheetsModal').classList.remove('hidden');
+    }
+
+    function closeSheetsModal() {
+      const modal = document.getElementById('sheetsModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function pushToGoogleSheets(silent = false) {
+      const urlInput = document.getElementById('sheetsWebAppUrl');
+      const autoCb = document.getElementById('sheetsAutoSyncCheckbox');
+      if (urlInput && urlInput.value.trim()) {
+        appState.sheets.url = urlInput.value.trim();
+      }
+      if (autoCb) {
+        appState.sheets.autoSync = Boolean(autoCb.checked);
+      }
+      appState.sheets.connected = Boolean(appState.sheets.url);
+
+      if (!appState.sheets.url) {
+        if (!silent) showToast('Sila masukkan URL Web App Google Apps Script.', 'error');
+        return;
+      }
+
+      try {
+        await fetch(appState.sheets.url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            branch: 'Villa Putra',
+            studentsByYear: appState.studentsByYear,
+            uniformStock: appState.uniformStock,
+            extraChecklist: appState.extraChecklist
+          })
+        });
+
+        appState.sheets.lastSync = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        persistState(false);
+        if (!silent) showToast('Data berjaya dihantar (Push) ke Google Sheets.', 'success');
+      } catch (err) {
+        console.error('Ralat Push Google Sheets:', err);
+        if (!silent) showToast('Gagal menghantar data ke Google Sheets. Semak URL & akses Web App.', 'error');
+      }
+    }
+
+    async function pullFromGoogleSheets() {
+      const urlInput = document.getElementById('sheetsWebAppUrl');
+      if (urlInput && urlInput.value.trim()) {
+        appState.sheets.url = urlInput.value.trim();
+        appState.sheets.connected = true;
+      }
+
+      if (!appState.sheets.url) {
+        showToast('URL Web App kosong.', 'error');
+        return;
+      }
+
+      try {
+        const res = await fetch(appState.sheets.url, { method: 'GET' });
+        const data = await res.json();
+        if (!data || data.ok === false) {
+          throw new Error(data?.error || 'Respons tidak sah daripada Google Sheets');
+        }
+
+        if (data.studentsByYear && typeof data.studentsByYear === 'object') {
+          YEARS.forEach(yr => {
+            if (Array.isArray(data.studentsByYear[yr])) {
+              appState.studentsByYear[yr] = data.studentsByYear[yr];
+            }
+          });
+        }
+
+        if (Array.isArray(data.extraChecklist)) {
+          appState.extraChecklist = data.extraChecklist;
+        }
+
+        if (data.uniformStock && typeof data.uniformStock === 'object') {
+          appState.uniformStock = {
+            Boy: { XS: 0, S: 0, M: 0, L: 0, ...(data.uniformStock.Boy || {}) },
+            Girl: { XS: 0, S: 0, M: 0, L: 0, ...(data.uniformStock.Girl || {}) }
+          };
+        }
+
+        appState.sheets.lastSync = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        persistState(false);
+        renderAll();
+        showToast('Data berjaya ditarik (Pull) dari Google Sheets.', 'success');
+      } catch (err) {
+        console.error('Ralat Pull Google Sheets:', err);
+        showToast('Tidak dapat menarik data dari Google Sheets. Pastikan Web App dibenarkan (Anyone / Web App).', 'error');
+      }
+    }
+
+    function restoreDefault29Students() {
+      appState.studentsByYear['2027'] = buildInitial29Students2027();
+      appState.selectedYear = '2027';
+      persistState(true);
+      renderAll();
+      showToast('29 rekod pelajar asal Sesi 2027 telah dipulihkan.', 'success');
+    }
+
+    function disconnectGoogleSheets() {
+      appState.sheets.connected = false;
+      appState.sheets.autoSync = false;
+      const autoCb = document.getElementById('sheetsAutoSyncCheckbox');
+      if (autoCb) autoCb.checked = false;
+      persistState(false);
+      showToast('Sambungan Google Sheets telah diputuskan.', 'info');
+    }
+
+    function copyAppsScriptCode() {
+      const codeEl = document.getElementById('appsScriptCodeBlock');
+      if (!codeEl) return;
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = codeEl.textContent;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Kod Google Apps Script berjaya disalin ke papan keratan.', 'success');
+      } catch (err) {
+        showToast('Gagal menyalin kod secara automatik.', 'error');
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    /* =======================================================================
+       12. UTILITI ESCAPE & RENDER KESELURUHAN
+       ======================================================================= */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/`/g, '&#96;');
+    }
+
+    function escapeJs(str) {
+      return String(str ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\n/g, '\\n');
+    }
+
+    function renderAll() {
+      renderHeaderAndYearTabs();
+      updateSheetsSyncBadge();
+
+      const dashSec = document.getElementById('viewDashboard');
+      const vpSec = document.getElementById('viewVillaPutra');
+
+      if (appState.currentView === 'villaputra') {
+        if (dashSec) dashSec.classList.add('hidden');
+        if (vpSec) vpSec.classList.remove('hidden');
+        renderVillaPutraView();
+      } else {
+        if (vpSec) vpSec.classList.add('hidden');
+        if (dashSec) dashSec.classList.remove('hidden');
+        renderDashboard();
+      }
+    }
+
+    // Mula aplikasi selepas DOM siap
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
