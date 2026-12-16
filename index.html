@@ -785,24 +785,9 @@
 
           <div>
             <label for="studentGender" class="block text-xs font-bold text-[#1e293b] mb-1.5">Jantina *</label>
-            <select id="studentGender" onchange="onStudentAgeOrGenderChange()" class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
+            <select id="studentGender" class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
               <option value="Lelaki">Lelaki</option>
               <option value="Perempuan">Perempuan</option>
-            </select>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="studentShirtSize" class="block text-xs font-bold text-[#1e293b]">Saiz Baju Uniform</label>
-              <button type="button" onclick="applyAutoShirtSize()" class="text-[11px] font-bold text-[#882d3c] hover:underline">
-                Auto ikut umur
-              </button>
-            </div>
-            <select id="studentShirtSize" class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
-              <option value="XS">XS</option>
-              <option value="S">S</option>
-              <option value="M">M</option>
-              <option value="L">L</option>
             </select>
           </div>
 
@@ -827,7 +812,7 @@
             <input id="studentTelIbu" type="tel" placeholder="Contoh: 0123456789" class="input-soft w-full rounded-2xl px-4 py-2.5 text-sm font-medium" />
           </div>
 
-          <div>
+          <div class="sm:col-span-2">
             <label for="studentTelAyah" class="block text-xs font-bold text-[#1e293b] mb-1.5">No. Tel Ayah</label>
             <input id="studentTelAyah" type="tel" placeholder="Contoh: 0198765432" class="input-soft w-full rounded-2xl px-4 py-2.5 text-sm font-medium" />
           </div>
@@ -837,7 +822,7 @@
         <div class="rounded-2xl bg-[#fdf2f4] border border-[#ebd3d7] p-4 space-y-2.5">
           <div class="flex items-center justify-between flex-wrap gap-1">
             <span class="text-xs font-bold text-[#5c1824]">Checklist Pelajar</span>
-            <span class="text-[11px] text-[#64748b]">Menanda "Dah ambil baju" akan menolak 1 stok baju mengikut jantina &amp; saiz</span>
+            <span class="text-[11px] text-[#64748b]">Pilih saiz baju pada checklist &ldquo;Dah ambil baju&rdquo; untuk auto-tolak 1 stok</span>
           </div>
           <div id="modalChecklistContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <!-- Dijana oleh JS -->
@@ -1349,7 +1334,7 @@ function writeStudentsSheet_(sh, list) {
        4. PENGIRAAN METRIK & LOGIK STOK BAJU AUTOMATIK
        ======================================================================= */
     function mapGenderToStockKey(gender) {
-      return gender === 'Perempuan' ? 'Girl' : 'Boy';
+      return gender === 'Perempuan' || gender === 'Girl' ? 'Girl' : 'Boy';
     }
 
     function inferShirtSizeByAge(age) {
@@ -1363,7 +1348,13 @@ function writeStudentsSheet_(sh, list) {
     function adjustUniformStockDelta(gender, size, delta) {
       if (!size || !SIZES.includes(size)) return;
       const stockGender = mapGenderToStockKey(gender);
-      const currentVal = Number(appState.uniformStock[stockGender]?.[size] || 0);
+      if (!appState.uniformStock || typeof appState.uniformStock !== 'object') {
+        appState.uniformStock = createEmptyStock();
+      }
+      if (!appState.uniformStock[stockGender] || typeof appState.uniformStock[stockGender] !== 'object') {
+        appState.uniformStock[stockGender] = { XS: 0, S: 0, M: 0, L: 0 };
+      }
+      const currentVal = Number(appState.uniformStock[stockGender][size] || 0);
       appState.uniformStock[stockGender][size] = Math.max(0, currentVal + Number(delta));
     }
 
@@ -1869,6 +1860,12 @@ function writeStudentsSheet_(sh, list) {
       const container = document.getElementById('uniformStockCardsGrid');
       if (!container) return;
 
+      if (!appState.uniformStock || typeof appState.uniformStock !== 'object') {
+        appState.uniformStock = createEmptyStock();
+      }
+      if (!appState.uniformStock.Boy) appState.uniformStock.Boy = { XS: 0, S: 0, M: 0, L: 0 };
+      if (!appState.uniformStock.Girl) appState.uniformStock.Girl = { XS: 0, S: 0, M: 0, L: 0 };
+
       const genders = [
         { key: 'Boy', label: 'Boy (Lelaki)', toneClass: 'tone-merlot' },
         { key: 'Girl', label: 'Girl (Perempuan)', toneClass: 'tone-rose' }
@@ -1885,14 +1882,14 @@ function writeStudentsSheet_(sh, list) {
                 <button
                   type="button"
                   onclick="adjustStockButton('${g.key}', '${sz}', -1)"
-                  class="w-7 h-7 rounded-full bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] text-[#882d3c] font-bold text-xs flex items-center justify-center transition"
+                  class="w-7 h-7 rounded-full bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] text-[#882d3c] font-bold text-xs flex items-center justify-center transition cursor-pointer select-none"
                   aria-label="Kurangkan stok ${g.key} saiz ${sz}"
                 >-</button>
                 <span class="min-w-[2rem] text-center text-xs sm:text-sm font-bold text-[#1e293b]">${qty}</span>
                 <button
                   type="button"
                   onclick="adjustStockButton('${g.key}', '${sz}', 1)"
-                  class="w-7 h-7 rounded-full bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] text-[#882d3c] font-bold text-xs flex items-center justify-center transition"
+                  class="w-7 h-7 rounded-full bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] text-[#882d3c] font-bold text-xs flex items-center justify-center transition cursor-pointer select-none"
                   aria-label="Tambah stok ${g.key} saiz ${sz}"
                 >+</button>
               </div>
@@ -1915,7 +1912,8 @@ function writeStudentsSheet_(sh, list) {
     }
 
     function adjustStockButton(gender, size, delta) {
-      adjustUniformStockDelta(gender, size, delta);
+      const normalizedGender = gender === 'Girl' || gender === 'Perempuan' ? 'Girl' : 'Boy';
+      adjustUniformStockDelta(normalizedGender, size, delta);
       persistState(true);
       renderUniformStockCards();
     }
@@ -1924,9 +1922,14 @@ function writeStudentsSheet_(sh, list) {
       event.preventDefault();
       const modeInput = document.querySelector('input[name="stockActionMode"]:checked');
       const mode = modeInput ? modeInput.value : 'add';
-      const gender = document.getElementById('stockFormGender')?.value || 'Boy';
+      const rawGender = document.getElementById('stockFormGender')?.value || 'Boy';
+      const gender = rawGender === 'Girl' || rawGender === 'Perempuan' ? 'Girl' : 'Boy';
       const size = document.getElementById('stockFormSize')?.value || 'XS';
       const qty = Math.max(0, parseInt(document.getElementById('stockFormQty')?.value || '0', 10) || 0);
+
+      if (!appState.uniformStock[gender]) {
+        appState.uniformStock[gender] = { XS: 0, S: 0, M: 0, L: 0 };
+      }
 
       if (mode === 'set') {
         appState.uniformStock[gender][size] = qty;
@@ -2393,14 +2396,39 @@ function writeStudentsSheet_(sh, list) {
     /* =======================================================================
        9. BORANG MODAL TAMBAH / SUNTING PELAJAR & PADAM (AUTO-STOK)
        ======================================================================= */
-    function renderModalChecklistInputs(checkedMap = {}) {
+    function renderModalChecklistInputs(checkedMap = {}, selectedShirtSize = '') {
       const container = document.getElementById('modalChecklistContainer');
       if (!container) return;
 
       const items = getAllChecklistItems();
+      const bajuChecked = Boolean(checkedMap['Dah ambil baju']);
+      const activeSize = SIZES.includes(selectedShirtSize) ? selectedShirtSize : '';
+
       container.innerHTML = items.map((item, idx) => {
         const isChecked = Boolean(checkedMap[item]);
         const inputId = `modalChk_${idx}`;
+
+        if (item === 'Dah ambil baju') {
+          return `
+            <div class="sm:col-span-2 rounded-xl bg-white border border-[#ebd3d7] px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <label for="${inputId}" class="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#1e293b]">
+                <input id="${inputId}" type="checkbox" onchange="toggleChecklistShirtSizeBox(this.checked)" data-checklist-item="${escapeAttr(item)}" ${isChecked ? 'checked' : ''} class="w-4 h-4 accent-[#882d3c] rounded" />
+                <span>${escapeHtml(item)}</span>
+              </label>
+              <div id="checklistShirtSizeWrapper" class="flex items-center gap-2 ${bajuChecked ? '' : 'opacity-60'}">
+                <label for="checklistShirtSizeSelect" class="text-[11px] font-bold text-[#882d3c]">Saiz Baju:</label>
+                <select id="checklistShirtSizeSelect" ${bajuChecked ? '' : 'disabled'} class="input-soft rounded-xl px-2.5 py-1 text-xs font-bold text-[#5c1824] disabled:cursor-not-allowed">
+                  <option value="">-- Pilih Saiz --</option>
+                  <option value="XS" ${activeSize === 'XS' ? 'selected' : ''}>XS</option>
+                  <option value="S" ${activeSize === 'S' ? 'selected' : ''}>S</option>
+                  <option value="M" ${activeSize === 'M' ? 'selected' : ''}>M</option>
+                  <option value="L" ${activeSize === 'L' ? 'selected' : ''}>L</option>
+                </select>
+              </div>
+            </div>
+          `;
+        }
+
         return `
           <label for="${inputId}" class="flex items-center gap-2 rounded-xl bg-white border border-[#ebd3d7] px-3 py-2 cursor-pointer text-xs font-semibold text-[#1e293b]">
             <input id="${inputId}" type="checkbox" data-checklist-item="${escapeAttr(item)}" ${isChecked ? 'checked' : ''} class="w-4 h-4 accent-[#882d3c] rounded" />
@@ -2410,6 +2438,24 @@ function writeStudentsSheet_(sh, list) {
       }).join('');
     }
 
+    function toggleChecklistShirtSizeBox(isChecked) {
+      const wrapper = document.getElementById('checklistShirtSizeWrapper');
+      const selectEl = document.getElementById('checklistShirtSizeSelect');
+      if (!wrapper || !selectEl) return;
+
+      if (isChecked) {
+        wrapper.classList.remove('opacity-60');
+        selectEl.disabled = false;
+        if (!selectEl.value) {
+          const ageVal = document.getElementById('studentAge')?.value || '3';
+          selectEl.value = inferShirtSizeByAge(ageVal);
+        }
+      } else {
+        wrapper.classList.add('opacity-60');
+        selectEl.disabled = true;
+      }
+    }
+
     function openAddStudentModal() {
       document.getElementById('studentModalTitle').textContent = 'Tambah Pelajar Baharu';
       document.getElementById('editStudentId').value = '';
@@ -2417,7 +2463,6 @@ function writeStudentsSheet_(sh, list) {
       document.getElementById('studentYear').value = appState.selectedYear;
       document.getElementById('studentAge').value = '3';
       document.getElementById('studentGender').value = 'Lelaki';
-      document.getElementById('studentShirtSize').value = inferShirtSizeByAge(3);
       document.getElementById('studentPackage').value = 'Tadika Sahaja';
       document.getElementById('studentStatus').value = 'Pelajar Baru';
       document.getElementById('studentTelIbu').value = '';
@@ -2425,7 +2470,7 @@ function writeStudentsSheet_(sh, list) {
 
       const emptyMap = {};
       getAllChecklistItems().forEach(k => { emptyMap[k] = false; });
-      renderModalChecklistInputs(emptyMap);
+      renderModalChecklistInputs(emptyMap, '');
 
       document.getElementById('studentModal').classList.remove('hidden');
     }
@@ -2442,34 +2487,18 @@ function writeStudentsSheet_(sh, list) {
       document.getElementById('studentYear').value = yr;
       document.getElementById('studentAge').value = String(s.age || 3);
       document.getElementById('studentGender').value = s.gender || 'Lelaki';
-      document.getElementById('studentShirtSize').value = s.shirtSize || inferShirtSizeByAge(s.age || 3);
       document.getElementById('studentPackage').value = s.package || 'Tadika Sahaja';
       document.getElementById('studentStatus').value = s.status || 'Pelajar Baru';
       document.getElementById('studentTelIbu').value = s.telIbu || '';
       document.getElementById('studentTelAyah').value = s.telAyah || '';
 
-      renderModalChecklistInputs(s.checklist || {});
+      renderModalChecklistInputs(s.checklist || {}, s.shirtSize || '');
       document.getElementById('studentModal').classList.remove('hidden');
     }
 
     function closeStudentModal() {
       const modal = document.getElementById('studentModal');
       if (modal) modal.classList.add('hidden');
-    }
-
-    function applyAutoShirtSize() {
-      const ageVal = document.getElementById('studentAge')?.value || '3';
-      const sizeEl = document.getElementById('studentShirtSize');
-      if (sizeEl) {
-        sizeEl.value = inferShirtSizeByAge(ageVal);
-      }
-    }
-
-    function onStudentAgeOrGenderChange() {
-      const isEdit = Boolean(document.getElementById('editStudentId')?.value);
-      if (!isEdit) {
-        applyAutoShirtSize();
-      }
     }
 
     function handleSaveStudent(event) {
@@ -2480,7 +2509,6 @@ function writeStudentsSheet_(sh, list) {
       const name = document.getElementById('studentName').value.trim().toUpperCase();
       const age = parseInt(document.getElementById('studentAge').value, 10) || 3;
       const gender = document.getElementById('studentGender').value || 'Lelaki';
-      const shirtSize = document.getElementById('studentShirtSize').value || '';
       const pkg = document.getElementById('studentPackage').value || 'Tadika Sahaja';
       const status = document.getElementById('studentStatus').value || 'Pelajar Baru';
       const telIbu = document.getElementById('studentTelIbu').value.trim();
@@ -2495,6 +2523,14 @@ function writeStudentsSheet_(sh, list) {
       });
 
       const newBajuDone = Boolean(newChecklist['Dah ambil baju']);
+      const checklistSizeVal = document.getElementById('checklistShirtSizeSelect')?.value || '';
+
+      if (newBajuDone && !SIZES.includes(checklistSizeVal)) {
+        showToast('Sila pilih saiz baju pada ruangan checklist "Dah ambil baju".', 'error');
+        return;
+      }
+
+      const shirtSize = newBajuDone ? checklistSizeVal : '';
 
       if (editIdVal) {
         const sourceYear = String(appState.selectedYear);
