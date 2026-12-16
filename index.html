@@ -512,14 +512,14 @@
 
         <!-- Bar Carian & Dropdown Penapis -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-          <div class="lg:col-span-5">
+          <div class="lg:col-span-3">
             <label for="vpSearchInput" class="sr-only">Cari pelajar atau no. telefon</label>
             <input
               id="vpSearchInput"
               type="text"
               oninput="renderVillaPutraView()"
-              placeholder="Cari nama pelajar, no. tel ibu atau no. tel ayah..."
-              class="input-soft w-full rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-medium"
+              placeholder="Cari nama pelajar / no. tel..."
+              class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-medium"
             />
           </div>
 
@@ -539,11 +539,11 @@
             </select>
           </div>
 
-          <div class="lg:col-span-3 flex items-center gap-2">
-            <select id="vpFilterChecklistOrGender" onchange="renderVillaPutraView()" class="input-soft flex-1 rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+          <div class="lg:col-span-5 flex items-center gap-2">
+            <select id="vpFilterChecklistOrGender" onchange="renderVillaPutraView()" class="input-soft flex-1 min-w-0 rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
               <!-- Dijana oleh JS -->
             </select>
-            <button onclick="resetVillaPutraFilters()" title="Set semula penapis" class="btn-soft rounded-2xl px-3 py-2.5 text-xs font-bold shrink-0">
+            <button onclick="resetVillaPutraFilters()" title="Set semula penapis" class="btn-soft rounded-2xl px-3.5 py-2.5 text-xs font-bold shrink-0 whitespace-nowrap">
               Reset
             </button>
           </div>
