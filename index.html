@@ -1036,7 +1036,7 @@ function writeStudentsSheet_(sh, list) {
         vpAgeFilter: 'ALL',
         vpChecklistOrGenderFilter: 'ALL',
         studentsByYear: {
-          '2027': buildInitial29Students2027(),
+          '2027': [],
           '2028': [],
           '2029': [],
           '2030': []
@@ -1065,7 +1065,7 @@ function writeStudentsSheet_(sh, list) {
           ...initial,
           ...parsed,
           studentsByYear: {
-            '2027': Array.isArray(parsed.studentsByYear?.['2027']) ? parsed.studentsByYear['2027'] : initial.studentsByYear['2027'],
+            '2027': Array.isArray(parsed.studentsByYear?.['2027']) ? parsed.studentsByYear['2027'] : [],
             '2028': Array.isArray(parsed.studentsByYear?.['2028']) ? parsed.studentsByYear['2028'] : [],
             '2029': Array.isArray(parsed.studentsByYear?.['2029']) ? parsed.studentsByYear['2029'] : [],
             '2030': Array.isArray(parsed.studentsByYear?.['2030']) ? parsed.studentsByYear['2030'] : []
@@ -1254,7 +1254,7 @@ function writeStudentsSheet_(sh, list) {
           const selectedAttr = appState.selectedYear === yr ? 'selected' : '';
           return `<option value="${yr}" ${selectedAttr}>Sesi ${yr} (${count})</option>`;
         }).join('');
-        yearSelect.value = appState.selectedYear;
+        yearSelect.value = String(appState.selectedYear);
       }
 
       const navDash = document.getElementById('navTabDashboard');
@@ -1557,6 +1557,7 @@ function writeStudentsSheet_(sh, list) {
       const extraFilterVal = appState.vpChecklistOrGenderFilter || 'ALL';
 
       const filtered = students.filter(s => {
+        if (!s || !s.name) return false;
         if (appState.vpAgeFilter !== 'ALL' && Number(s.age) !== Number(appState.vpAgeFilter)) {
           return false;
         }
@@ -2177,7 +2178,7 @@ function writeStudentsSheet_(sh, list) {
       event.preventDefault();
 
       const editIdVal = document.getElementById('editStudentId').value;
-      const targetYear = document.getElementById('studentYear').value || appState.selectedYear;
+      const targetYear = String(document.getElementById('studentYear').value || appState.selectedYear);
       const name = document.getElementById('studentName').value.trim().toUpperCase();
       const age = parseInt(document.getElementById('studentAge').value, 10) || 3;
       const gender = document.getElementById('studentGender').value || 'Lelaki';
@@ -2198,9 +2199,9 @@ function writeStudentsSheet_(sh, list) {
       const newBajuDone = Boolean(newChecklist['Dah ambil baju']);
 
       if (editIdVal) {
-        const sourceYear = appState.selectedYear;
+        const sourceYear = String(appState.selectedYear);
         const sourceList = appState.studentsByYear[sourceYear] || [];
-        const idx = sourceList.findIndex(item => Number(item.id) === Number(editIdVal));
+        const idx = sourceList.findIndex(item => String(item.id) === String(editIdVal));
         if (idx === -1) return;
 
         const oldStudent = sourceList[idx];
@@ -2233,7 +2234,7 @@ function writeStudentsSheet_(sh, list) {
 
         // Keluarkan dari tahun lama dan masukkan ke tahun sasaran
         sourceList.splice(idx, 1);
-        if (!appState.studentsByYear[targetYear]) appState.studentsByYear[targetYear] = [];
+        if (!Array.isArray(appState.studentsByYear[targetYear])) appState.studentsByYear[targetYear] = [];
         appState.studentsByYear[targetYear].push(updatedRecord);
 
         showToast(`Rekod "${name}" berjaya dikemas kini.`, 'success');
@@ -2243,7 +2244,7 @@ function writeStudentsSheet_(sh, list) {
         }
 
         const newRecord = {
-          id: Date.now() + Math.floor(Math.random() * 1000),
+          id: `${Date.now()}_${Math.floor(Math.random() * 100000)}`,
           name,
           age,
           gender,
@@ -2255,12 +2256,13 @@ function writeStudentsSheet_(sh, list) {
           checklist: newChecklist
         };
 
-        if (!appState.studentsByYear[targetYear]) appState.studentsByYear[targetYear] = [];
-        appState.studentsByYear[targetYear].push(newRecord);
+        if (!Array.isArray(appState.studentsByYear[targetYear])) appState.studentsByYear[targetYear] = [];
+        appState.studentsByYear[targetYear].unshift(newRecord);
         showToast(`Pelajar "${name}" berjaya ditambah ke Sesi ${targetYear}.`, 'success');
       }
 
       appState.selectedYear = targetYear;
+      appState.currentView = 'villaputra';
       closeStudentModal();
       persistState(true);
       renderAll();
