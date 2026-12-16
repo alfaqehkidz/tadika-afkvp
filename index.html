@@ -372,6 +372,9 @@
             <button onclick="openAddStudentModal()" class="btn-burgundy rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
               <span>+ Tambah Pelajar</span>
             </button>
+            <button onclick="clearAllStudentsCurrentYear()" class="rounded-full bg-[#fbf0ee] hover:bg-[#f4dfdb] border border-[#ebd0cb] text-[#61231f] px-4 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition">
+              <span>Kosongkan Senarai</span>
+            </button>
             <button onclick="exportCsvCurrentYear()" class="btn-soft rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
               <span>Eksport CSV</span>
             </button>
@@ -2271,7 +2274,7 @@ function writeStudentsSheet_(sh, list) {
     function deleteStudent(studentId) {
       const yr = appState.selectedYear;
       const list = appState.studentsByYear[yr] || [];
-      const idx = list.findIndex(s => Number(s.id) === Number(studentId));
+      const idx = list.findIndex(s => String(s.id) === String(studentId));
       if (idx === -1) return;
 
       const target = list[idx];
@@ -2286,7 +2289,28 @@ function writeStudentsSheet_(sh, list) {
       showToast(`Rekod "${target.name}" telah dipadam.`, 'info');
     }
 
-    /* =======================================================================
+    function clearAllStudentsCurrentYear() {
+      const yr = appState.selectedYear;
+      const list = appState.studentsByYear[yr] || [];
+      if (!list.length) {
+        showToast(`Senarai pelajar Sesi ${yr} memang sudah kosong.`, 'info');
+        return;
+      }
+
+      // Pulangkan stok baju bagi mana-mana pelajar yang sudah bertanda "Dah ambil baju"
+      list.forEach(s => {
+        if (s.checklist && s.checklist['Dah ambil baju']) {
+          adjustUniformStockDelta(s.gender, s.shirtSize, 1);
+        }
+      });
+
+      appState.studentsByYear[yr] = [];
+      persistState(true);
+      renderAll();
+      showToast(`Semua data pelajar Sesi ${yr} telah dikosongkan.`, 'info');
+    }
+
+/* =======================================================================
        10. EKSPORT CSV (UTF-8 BOM) MENGIKUT TAHUN SEMASA
        ======================================================================= */
     function exportCsvCurrentYear() {
