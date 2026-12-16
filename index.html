@@ -176,6 +176,91 @@
       background-color: #d1fae5;
     }
 
+    /* Gaya Kad Ala-Ala Surat / Sampul Flip 3D */
+    .letter-scene {
+      perspective: 1100px;
+      min-height: 195px;
+    }
+    .letter-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 195px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.35, 0.64, 1);
+      cursor: pointer;
+    }
+    .letter-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .letter-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+      overflow: hidden;
+    }
+    .letter-front {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    /* Kepak Segitiga Sampul Surat di Bahagian Atas */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: linear-gradient(180deg, rgba(136, 45, 60, 0.13) 0%, rgba(136, 45, 60, 0.04) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      pointer-events: none;
+    }
+    .envelope-crease {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55px;
+      background: rgba(136, 45, 60, 0.18);
+      clip-path: polygon(0 0, 2px 0, 50% 97%, calc(100% - 2px) 0, 100% 0, 50% 100%);
+      pointer-events: none;
+    }
+    .wax-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #9e3b4b 0%, #882d3c 60%, #681f2b 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(114, 34, 48, 0.28), inset 0 0 0 2px rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 26px auto 0;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.25s ease;
+    }
+    .letter-card:hover .wax-seal {
+      transform: scale(1.08);
+    }
+    .letter-back {
+      transform: rotateY(180deg);
+      background-color: #fffdfa;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 25px,
+        rgba(229, 188, 195, 0.35) 26px
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     /* Custom Scrollbar Halus */
     ::-webkit-scrollbar {
       width: 8px;
@@ -291,9 +376,6 @@
               <span>•</span>
               <span>Sesi <span class="dashYearText">2027</span></span>
             </div>
-            <p id="dashHeroStatsLine" class="text-sm sm:text-base text-white/95 font-medium pt-1">
-              <!-- Diisi oleh JS -->
-            </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -307,45 +389,101 @@
         </div>
       </div>
 
-      <!-- 4 Kad KPI Gabungan -->
-      <div id="dashKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <!-- Kad KPI Gabungan -->
+      <div id="dashKpiGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <!-- Dijana oleh JS -->
       </div>
 
       <!-- 2 Carta Bar SVG Responsif -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Carta 1: Pecahan Umur 3, 4, 5 & 6 Tahun -->
-        <div class="card-surface rounded-3xl p-5 sm:p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <div>
-              <h2 class="text-base sm:text-lg font-bold text-[#1e293b]">Pecahan Umur 3–6 Tahun</h2>
-              <p class="text-xs text-[#64748b]">Sesi <span class="dashYearText">2027</span> • Cawangan Villa Putra</p>
+        <!-- Carta 1: Pecahan Umur 3, 4, 5 & 6 Tahun (Ala-Ala Surat Flip) -->
+        <div class="letter-scene" style="min-height: 365px;">
+          <div id="ageChartLetterCard" class="letter-card" style="min-height: 365px;" role="button" tabindex="0" aria-label="Buka surat Pecahan Umur 3–6 Tahun" onclick="toggleLetterCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLetterCard(this);}">
+            <!-- Depan Sampul Surat -->
+            <div class="letter-face letter-front tone-berry p-6">
+              <div class="envelope-flap" style="height: 68px;"></div>
+              <div class="envelope-crease" style="height: 69px;"></div>
+              <div class="wax-seal" style="margin-top: 38px; width: 40px; height: 40px; font-size: 15px;">✉</div>
+
+              <div class="text-center my-auto pt-2">
+                <span class="tone-badge rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">Sesi <span class="dashYearText">2027</span></span>
+                <h2 class="tone-title text-xl sm:text-2xl font-bold mt-2">Pecahan Umur 3–6 Tahun</h2>
+                <p class="text-xs sm:text-sm text-[#64748b] mt-1">Graf Jantina &amp; Pakej • Cawangan Villa Putra</p>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-bold text-[#571835] border-t border-[#e2bdd0]/80 pt-3">
+                <span>Kepada: Pentadbir</span>
+                <span class="inline-flex items-center gap-1 bg-white/85 rounded-full px-3 py-1">Klik buka surat ↻</span>
+              </div>
             </div>
-            <div class="inline-flex rounded-full bg-[#fdf2f4] border border-[#ebd3d7] p-0.5 self-start">
-              <button id="chartModeGenderBtn" onclick="setAgeChartMode('gender')" class="rounded-full px-3 py-1 text-xs font-bold transition">
-                Ikut Jantina
-              </button>
-              <button id="chartModePackageBtn" onclick="setAgeChartMode('package')" class="rounded-full px-3 py-1 text-xs font-bold transition">
-                Ikut Pakej
-              </button>
+
+            <!-- Dalam Helaian Surat -->
+            <div class="letter-face letter-back border border-[#e2bdd0] shadow-md p-5 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 border-b border-[#f0dce0] pb-2.5">
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold text-[#571835]">Pecahan Umur 3–6 Tahun</h2>
+                  <p class="text-xs text-[#64748b]">Sesi <span class="dashYearText">2027</span> • Cawangan Villa Putra</p>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-auto" onclick="event.stopPropagation()">
+                  <div class="inline-flex rounded-full bg-[#fdf2f4] border border-[#ebd3d7] p-0.5">
+                    <button id="chartModeGenderBtn" onclick="setAgeChartMode('gender')" class="rounded-full px-3 py-1 text-xs font-bold transition">
+                      Ikut Jantina
+                    </button>
+                    <button id="chartModePackageBtn" onclick="setAgeChartMode('package')" class="rounded-full px-3 py-1 text-xs font-bold transition">
+                      Ikut Pakej
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div id="dashAgeChartContainer" class="w-full my-auto">
+                <!-- SVG dijana oleh JS -->
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-bold text-[#882d3c] pt-2 border-t border-[#f0dce0]">
+                <span>Alfaqeh Kidz</span>
+                <span>Klik tutup sampul ↺</span>
+              </div>
             </div>
-          </div>
-          <div id="dashAgeChartContainer" class="w-full">
-            <!-- SVG dijana oleh JS -->
           </div>
         </div>
 
-        <!-- Carta 2: Perbandingan Enrolmen Merentas Sesi 2027 – 2030 -->
-        <div class="card-surface rounded-3xl p-5 sm:p-6">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <div>
-              <h2 class="text-base sm:text-lg font-bold text-[#1e293b]">Perbandingan Enrolmen (2027–2030)</h2>
-              <p class="text-xs text-[#64748b]">Jumlah pelajar mengikut tahun sesi akademik</p>
+        <!-- Carta 2: Perbandingan Enrolmen Merentas Sesi 2027 – 2030 (Ala-Ala Surat Flip) -->
+        <div class="letter-scene" style="min-height: 365px;">
+          <div id="multiYearLetterCard" class="letter-card" style="min-height: 365px;" role="button" tabindex="0" aria-label="Buka surat Perbandingan Enrolmen 2027–2030" onclick="toggleLetterCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLetterCard(this);}">
+            <!-- Depan Sampul Surat -->
+            <div class="letter-face letter-front tone-blush p-6">
+              <div class="envelope-flap" style="height: 68px;"></div>
+              <div class="envelope-crease" style="height: 69px;"></div>
+              <div class="wax-seal" style="margin-top: 38px; width: 40px; height: 40px; font-size: 15px;">✉</div>
+
+              <div class="text-center my-auto pt-2">
+                <span class="tone-badge rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider">4 Sesi Akademik</span>
+                <h2 class="tone-title text-xl sm:text-2xl font-bold mt-2">Perbandingan Enrolmen (2027–2030)</h2>
+                <p class="text-xs sm:text-sm text-[#64748b] mt-1">Jumlah Pelajar Mengikut Tahun Sesi</p>
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-bold text-[#61231f] border-t border-[#ebd0cb]/80 pt-3">
+                <span>Kepada: Pentadbir</span>
+                <span class="inline-flex items-center gap-1 bg-white/85 rounded-full px-3 py-1">Klik buka surat ↻</span>
+              </div>
             </div>
-            <span class="rounded-full bg-[#f2d6dc] text-[#5c1824] px-3 py-1 text-xs font-bold">4 Sesi</span>
-          </div>
-          <div id="dashMultiYearChartContainer" class="w-full">
-            <!-- SVG dijana oleh JS -->
+
+            <!-- Dalam Helaian Surat -->
+            <div class="letter-face letter-back border border-[#ebd0cb] shadow-md p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-2 mb-3 border-b border-[#f0dce0] pb-2.5">
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold text-[#61231f]">Perbandingan Enrolmen (2027–2030)</h2>
+                  <p class="text-xs text-[#64748b]">Jumlah pelajar mengikut tahun sesi akademik</p>
+                </div>
+                <span class="rounded-full bg-[#f4dfdb] text-[#61231f] px-3 py-1 text-xs font-bold">4 Sesi</span>
+              </div>
+              <div id="dashMultiYearChartContainer" class="w-full my-auto">
+                <!-- SVG dijana oleh JS -->
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-bold text-[#882d3c] pt-2 border-t border-[#f0dce0]">
+                <span>Cawangan Villa Putra</span>
+                <span>Klik tutup sampul ↺</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -636,7 +774,7 @@
           </div>
 
           <div>
-            <label for="studentAge" onchange="onStudentAgeOrGenderChange()" class="block text-xs font-bold text-[#1e293b] mb-1.5">Umur *</label>
+            <label for="studentAge" class="block text-xs font-bold text-[#1e293b] mb-1.5">Umur *</label>
             <select id="studentAge" onchange="onStudentAgeOrGenderChange()" class="input-soft w-full rounded-2xl px-3.5 py-2.5 text-sm font-semibold">
               <option value="3">3 Tahun</option>
               <option value="4">4 Tahun</option>
@@ -697,7 +835,7 @@
 
         <!-- Kotak Semak Checklist (Asas + Tambahan) -->
         <div class="rounded-2xl bg-[#fdf2f4] border border-[#ebd3d7] p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between flex-wrap gap-1">
             <span class="text-xs font-bold text-[#5c1824]">Checklist Pelajar</span>
             <span class="text-[11px] text-[#64748b]">Menanda "Dah ambil baju" akan menolak 1 stok baju mengikut jantina &amp; saiz</span>
           </div>
@@ -907,6 +1045,35 @@ function writeStudentsSheet_(sh, list) {
   sh.getRange(2, 1, matrix.length, allHeaders.length).setValues(matrix);
 }</code></pre>
       </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: KEMAS KINI PANTAS NO. TELEFON IBU / AYAH
+       ======================================================================= -->
+  <div id="phoneModal" class="fixed inset-0 z-50 hidden bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-[#ebd3d7] rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#f0dce0]">
+        <div>
+          <span id="phoneModalBadge" class="rounded-full bg-[#f2d6dc] text-[#5c1824] px-3 py-0.5 text-xs font-bold">No. Telefon</span>
+          <h3 id="phoneModalTitle" class="text-base sm:text-lg font-bold text-[#1e293b] mt-1">Kemas Kini No. Telefon</h3>
+        </div>
+        <button type="button" onclick="closePhoneModal()" class="btn-soft rounded-full w-8 h-8 flex items-center justify-center font-bold text-xs">✕</button>
+      </div>
+
+      <form onsubmit="handleSaveQuickPhone(event)" class="space-y-4">
+        <input type="hidden" id="phoneModalStudentId" />
+        <input type="hidden" id="phoneModalParentType" />
+        <div>
+          <p id="phoneModalStudentName" class="text-xs font-bold text-[#882d3c] mb-2"></p>
+          <label for="phoneModalInput" id="phoneModalLabel" class="block text-xs font-bold text-[#1e293b] mb-1.5">Nombor Telefon</label>
+          <input id="phoneModalInput" type="tel" placeholder="Contoh: 0123456789" class="input-soft w-full rounded-2xl px-4 py-2.5 text-sm font-semibold" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closePhoneModal()" class="btn-soft rounded-full px-4 py-2 text-xs font-bold">Batal</button>
+          <button type="submit" class="btn-burgundy rounded-full px-5 py-2 text-xs font-bold">Simpan</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1281,64 +1448,146 @@ function writeStudentsSheet_(sh, list) {
       const yr = appState.selectedYear;
       const m = computeYearMetrics(yr);
 
-      const heroLine = document.getElementById('dashHeroStatsLine');
-      if (heroLine) {
-        heroLine.textContent = `${m.total} pelajar berdaftar (${m.male} Lelaki, ${m.female} Perempuan) • Checklist selesai ${m.checklistPct}% (${m.doneChecks}/${m.totalChecks}).`;
-      }
-
-      // 4 Kad KPI Gabungan
+      // 3 Kad KPI Gabungan Ala-Ala Sampul Surat Flip
       const kpiGrid = document.getElementById('dashKpiGrid');
       if (kpiGrid) {
         kpiGrid.innerHTML = `
-          <!-- Kad 1: Merlot (Jumlah Pelajar) -->
-          <div class="tone-merlot rounded-3xl p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-2">
-              <span class="tone-badge rounded-full px-3 py-1 text-xs font-bold">Jumlah Pelajar</span>
-              <span class="text-xs font-bold text-[#64748b]">Sesi ${yr}</span>
-            </div>
-            <p class="tone-title text-3xl font-bold my-3">${m.total}</p>
-            <div class="flex items-center gap-2 text-xs font-bold">
-              <span class="rounded-full bg-white/80 px-2.5 py-1 text-[#5c1824]">Lelaki: ${m.male}</span>
-              <span class="rounded-full bg-white/80 px-2.5 py-1 text-[#5c1824]">Perempuan: ${m.female}</span>
+          <!-- Surat 1: Merlot (Jumlah Pelajar) -->
+          <div class="letter-scene">
+            <div class="letter-card" role="button" tabindex="0" aria-label="Buka surat Jumlah Pelajar" onclick="toggleLetterCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLetterCard(this);}">
+              <!-- Depan Sampul Surat -->
+              <div class="letter-face letter-front tone-merlot p-5">
+                <div class="envelope-flap"></div>
+                <div class="envelope-crease"></div>
+                <div class="wax-seal">✉</div>
+
+                <div class="text-center my-auto pt-1">
+                  <span class="tone-badge rounded-full px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider">Sesi ${yr}</span>
+                  <h3 class="tone-title text-lg font-bold mt-1.5">Jumlah Pelajar</h3>
+                  <p class="text-xs text-[#64748b] mt-0.5">Cawangan Villa Putra</p>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] font-bold text-[#5c1824] border-t border-[#e4bec6]/70 pt-2.5">
+                  <span>Kepada: Pentadbir</span>
+                  <span class="inline-flex items-center gap-1 bg-white/80 rounded-full px-2.5 py-0.5">Klik buka surat ↻</span>
+                </div>
+              </div>
+
+              <!-- Dalam Helaian Surat -->
+              <div class="letter-face letter-back border border-[#e4bec6] shadow-md p-5">
+                <div class="flex items-center justify-between border-b border-[#f0dce0] pb-2">
+                  <span class="text-xs font-bold text-[#5c1824]">Nota Jumlah Pelajar</span>
+                  <span class="rounded-full bg-[#f2d6dc] text-[#5c1824] px-2.5 py-0.5 text-[11px] font-bold">Sesi ${yr}</span>
+                </div>
+
+                <div class="my-auto text-center py-1">
+                  <p class="text-3xl font-bold text-[#5c1824]">${m.total} <span class="text-sm font-semibold">Pelajar</span></p>
+                  <div class="flex items-center justify-center gap-2 text-xs font-bold mt-2.5">
+                    <span class="rounded-full bg-[#f9eaed] border border-[#e4bec6] px-3 py-1 text-[#5c1824]">Lelaki: ${m.male}</span>
+                    <span class="rounded-full bg-[#f9eaed] border border-[#e4bec6] px-3 py-1 text-[#5c1824]">Perempuan: ${m.female}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] font-bold text-[#882d3c] pt-1">
+                  <span>Alfaqeh Kidz</span>
+                  <span>Klik tutup sampul ↺</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Kad 2: Rose (Pecahan Pakej) -->
-          <div class="tone-rose rounded-3xl p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-2">
-              <span class="tone-badge rounded-full px-3 py-1 text-xs font-bold">Pecahan Pakej</span>
-              <span class="text-xs font-bold text-[#64748b]">Program</span>
-            </div>
-            <div class="my-3 space-y-1.5">
-              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#1e293b]">
-                <span>Tadika Sahaja</span>
-                <span class="tone-title text-base">${m.tadikaOnly}</span>
+          <!-- Surat 2: Rose (Pecahan Pakej) -->
+          <div class="letter-scene">
+            <div class="letter-card" role="button" tabindex="0" aria-label="Buka surat Pecahan Pakej" onclick="toggleLetterCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLetterCard(this);}">
+              <!-- Depan Sampul Surat -->
+              <div class="letter-face letter-front tone-rose p-5">
+                <div class="envelope-flap"></div>
+                <div class="envelope-crease"></div>
+                <div class="wax-seal">✉</div>
+
+                <div class="text-center my-auto pt-1">
+                  <span class="tone-badge rounded-full px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider">Program</span>
+                  <h3 class="tone-title text-lg font-bold mt-1.5">Pecahan Pakej</h3>
+                  <p class="text-xs text-[#64748b] mt-0.5">Tadika &amp; Transit</p>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] font-bold text-[#661e2b] border-t border-[#ecc6cd]/70 pt-2.5">
+                  <span>Kepada: Pentadbir</span>
+                  <span class="inline-flex items-center gap-1 bg-white/80 rounded-full px-2.5 py-0.5">Klik buka surat ↻</span>
+                </div>
               </div>
-              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#1e293b]">
-                <span>Tadika &amp; Transit</span>
-                <span class="tone-title text-base">${m.tadikaTransit}</span>
+
+              <!-- Dalam Helaian Surat -->
+              <div class="letter-face letter-back border border-[#ecc6cd] shadow-md p-5">
+                <div class="flex items-center justify-between border-b border-[#f0dce0] pb-2">
+                  <span class="text-xs font-bold text-[#661e2b]">Nota Pecahan Pakej</span>
+                  <span class="rounded-full bg-[#f5dce1] text-[#661e2b] px-2.5 py-0.5 text-[11px] font-bold">Sesi ${yr}</span>
+                </div>
+
+                <div class="my-auto space-y-2 py-1">
+                  <div class="flex items-center justify-between rounded-xl bg-[#fbeef0]/90 border border-[#ecc6cd] px-3 py-2 text-xs sm:text-sm font-bold text-[#1e293b]">
+                    <span>Tadika Sahaja</span>
+                    <span class="text-[#661e2b] text-base">${m.tadikaOnly}</span>
+                  </div>
+                  <div class="flex items-center justify-between rounded-xl bg-[#fbeef0]/90 border border-[#ecc6cd] px-3 py-2 text-xs sm:text-sm font-bold text-[#1e293b]">
+                    <span>Tadika &amp; Transit</span>
+                    <span class="text-[#661e2b] text-base">${m.tadikaTransit}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] font-bold text-[#882d3c] pt-1">
+                  <span>Villa Putra</span>
+                  <span>Klik tutup sampul ↺</span>
+                </div>
               </div>
             </div>
-            <p class="text-[11px] text-[#64748b]">Cawangan Villa Putra</p>
           </div>
 
-          <!-- Kad 3: Velvet (Status Kemasukan) -->
-          <div class="tone-velvet rounded-3xl p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-2">
-              <span class="tone-badge rounded-full px-3 py-1 text-xs font-bold">Status Kemasukan</span>
-              <span class="text-xs font-bold text-[#64748b]">Enrolmen</span>
-            </div>
-            <div class="my-3 space-y-1.5">
-              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#1e293b]">
-                <span>Pelajar Baru</span>
-                <span class="tone-title text-base">${m.newStudents}</span>
+          <!-- Surat 3: Velvet (Status Kemasukan) -->
+          <div class="letter-scene">
+            <div class="letter-card" role="button" tabindex="0" aria-label="Buka surat Status Kemasukan" onclick="toggleLetterCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLetterCard(this);}">
+              <!-- Depan Sampul Surat -->
+              <div class="letter-face letter-front tone-velvet p-5">
+                <div class="envelope-flap"></div>
+                <div class="envelope-crease"></div>
+                <div class="wax-seal">✉</div>
+
+                <div class="text-center my-auto pt-1">
+                  <span class="tone-badge rounded-full px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider">Enrolmen</span>
+                  <h3 class="tone-title text-lg font-bold mt-1.5">Status Kemasukan</h3>
+                  <p class="text-xs text-[#64748b] mt-0.5">Pelajar Baru &amp; Lama</p>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] font-bold text-[#521422] border-t border-[#dfb7c1]/70 pt-2.5">
+                  <span>Kepada: Pentadbir</span>
+                  <span class="inline-flex items-center gap-1 bg-white/80 rounded-full px-2.5 py-0.5">Klik buka surat ↻</span>
+                </div>
               </div>
-              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#1e293b]">
-                <span>Pelajar Lama</span>
-                <span class="tone-title text-base">${m.oldStudents}</span>
+
+              <!-- Dalam Helaian Surat -->
+              <div class="letter-face letter-back border border-[#dfb7c1] shadow-md p-5">
+                <div class="flex items-center justify-between border-b border-[#f0dce0] pb-2">
+                  <span class="text-xs font-bold text-[#521422]">Nota Status Kemasukan</span>
+                  <span class="rounded-full bg-[#ecd0d7] text-[#521422] px-2.5 py-0.5 text-[11px] font-bold">Sesi ${yr}</span>
+                </div>
+
+                <div class="my-auto space-y-2 py-1">
+                  <div class="flex items-center justify-between rounded-xl bg-[#f6e6ea]/90 border border-[#dfb7c1] px-3 py-2 text-xs sm:text-sm font-bold text-[#1e293b]">
+                    <span>Pelajar Baru</span>
+                    <span class="text-[#521422] text-base">${m.newStudents}</span>
+                  </div>
+                  <div class="flex items-center justify-between rounded-xl bg-[#f6e6ea]/90 border border-[#dfb7c1] px-3 py-2 text-xs sm:text-sm font-bold text-[#1e293b]">
+                    <span>Pelajar Lama</span>
+                    <span class="text-[#521422] text-base">${m.oldStudents}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] font-bold text-[#882d3c] pt-1">
+                  <span>Sesi ${yr}</span>
+                  <span>Klik tutup sampul ↺</span>
+                </div>
               </div>
             </div>
-            <p class="text-[11px] text-[#64748b]">Sesi Akademik ${yr}</p>
           </div>
         `;
       }
@@ -1358,6 +1607,11 @@ function writeStudentsSheet_(sh, list) {
 
       renderDashboardAgeChart(appState.studentsByYear[yr] || [], appState.ageChartMode);
       renderDashboardMultiYearChart();
+    }
+
+    function toggleLetterCard(cardEl) {
+      if (!cardEl) return;
+      cardEl.classList.toggle('is-flipped');
     }
 
     function setAgeChartMode(mode) {
@@ -1855,21 +2109,29 @@ function writeStudentsSheet_(sh, list) {
       if (cleanPhone) {
         const digitsOnly = cleanPhone.replace(/[^+\d]/g, '');
         return `
-          <a
-            href="tel:${escapeAttr(digitsOnly)}"
-            class="inline-flex items-center gap-1 rounded-full bg-[#fdf2f4] hover:bg-[#fae4e8] border border-[#ebd3d7] text-[#5c1824] px-2.5 py-1 text-[11px] font-bold transition"
-            title="Hubungi ${parentLabel}"
-          >
-            <span>${parentLabel}:</span>
-            <span>${escapeHtml(cleanPhone)}</span>
-          </a>
+          <div class="inline-flex items-center rounded-full bg-[#fdf2f4] border border-[#ebd3d7] text-[#5c1824] text-[11px] font-bold overflow-hidden">
+            <a
+              href="tel:${escapeAttr(digitsOnly)}"
+              class="inline-flex items-center gap-1 hover:bg-[#fae4e8] px-2.5 py-1 transition"
+              title="Hubungi ${parentLabel}"
+            >
+              <span>${parentLabel}:</span>
+              <span>${escapeHtml(cleanPhone)}</span>
+            </a>
+            <button
+              type="button"
+              onclick="promptAddPhone('${escapeJs(String(studentId))}', '${parentType}')"
+              class="px-2 py-1 hover:bg-[#fae4e8] border-l border-[#ebd3d7] text-[#882d3c]"
+              title="Sunting No. Tel ${parentLabel}"
+            >✎</button>
+          </div>
         `;
       }
 
       return `
         <button
           type="button"
-          onclick="promptAddPhone(${studentId}, '${parentType}')"
+          onclick="promptAddPhone('${escapeJs(String(studentId))}', '${parentType}')"
           class="inline-flex items-center gap-1 rounded-full bg-white hover:bg-[#fdf2f4] border border-dashed border-[#dfb7c1] text-[#882d3c] px-2.5 py-1 text-[11px] font-bold transition"
         >
           <span>+ Tambah No. Tel ${parentLabel}</span>
@@ -1880,21 +2142,52 @@ function writeStudentsSheet_(sh, list) {
     function promptAddPhone(studentId, parentType) {
       const yr = appState.selectedYear;
       const list = appState.studentsByYear[yr] || [];
-      const student = list.find(s => Number(s.id) === Number(studentId));
+      const student = list.find(s => String(s.id) === String(studentId));
       if (!student) return;
 
       const label = parentType === 'ibu' ? 'Ibu' : 'Ayah';
       const currentVal = parentType === 'ibu' ? (student.telIbu || '') : (student.telAyah || '');
-      const entered = window.prompt(`Masukkan No. Telefon ${label} untuk ${student.name}:`, currentVal);
-      if (entered === null) return;
 
-      const trimmed = entered.trim();
+      document.getElementById('phoneModalStudentId').value = String(student.id);
+      document.getElementById('phoneModalParentType').value = parentType;
+      document.getElementById('phoneModalBadge').textContent = `No. Telefon ${label}`;
+      document.getElementById('phoneModalTitle').textContent = `Kemas Kini No. Tel ${label}`;
+      document.getElementById('phoneModalStudentName').textContent = student.name;
+      document.getElementById('phoneModalLabel').textContent = `Nombor Telefon ${label}`;
+      const inputEl = document.getElementById('phoneModalInput');
+      inputEl.value = currentVal;
+
+      document.getElementById('phoneModal').classList.remove('hidden');
+      setTimeout(() => inputEl.focus(), 50);
+    }
+
+    function closePhoneModal() {
+      const modal = document.getElementById('phoneModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleSaveQuickPhone(event) {
+      event.preventDefault();
+      const studentId = document.getElementById('phoneModalStudentId').value;
+      const parentType = document.getElementById('phoneModalParentType').value;
+      const trimmed = document.getElementById('phoneModalInput').value.trim();
+
+      const yr = appState.selectedYear;
+      const list = appState.studentsByYear[yr] || [];
+      const student = list.find(s => String(s.id) === String(studentId));
+      if (!student) {
+        closePhoneModal();
+        return;
+      }
+
+      const label = parentType === 'ibu' ? 'Ibu' : 'Ayah';
       if (parentType === 'ibu') {
         student.telIbu = trimmed;
       } else {
         student.telAyah = trimmed;
       }
 
+      closePhoneModal();
       persistState(true);
       renderVillaPutraView();
       showToast(`No. Tel ${label} berjaya dikemas kini.`, 'success');
@@ -1931,6 +2224,8 @@ function writeStudentsSheet_(sh, list) {
           ? `<span class="inline-flex items-center rounded-full bg-[#eed2e0] text-[#571835] px-2.5 py-0.5 text-[11px] font-bold">Pelajar Lama</span>`
           : `<span class="inline-flex items-center rounded-full bg-[#ecd0d7] text-[#521422] px-2.5 py-0.5 text-[11px] font-bold">Pelajar Baru</span>`;
 
+        const safeIdArg = escapeJs(String(s.id));
+
         return `
           <tr class="hover:bg-[#fdf2f4]/70 transition-colors align-top">
             <td class="py-3.5 px-4 font-bold text-[#64748b]">${idx + 1}</td>
@@ -1956,10 +2251,10 @@ function writeStudentsSheet_(sh, list) {
             </td>
             <td class="py-3.5 px-4">
               <div class="flex items-center justify-center gap-1.5">
-                <button onclick="openEditStudentModal(${s.id})" class="btn-soft rounded-full px-3 py-1.5 text-xs font-bold" title="Sunting">
+                <button onclick="openEditStudentModal('${safeIdArg}')" class="btn-soft rounded-full px-3 py-1.5 text-xs font-bold" title="Sunting">
                   Sunting
                 </button>
-                <button onclick="deleteStudent(${s.id})" class="rounded-full bg-[#fbf0ee] hover:bg-[#f4dfdb] border border-[#ebd0cb] text-[#61231f] px-2.5 py-1.5 text-xs font-bold transition" title="Padam">
+                <button onclick="deleteStudent('${safeIdArg}')" class="rounded-full bg-[#fbf0ee] hover:bg-[#f4dfdb] border border-[#ebd0cb] text-[#61231f] px-2.5 py-1.5 text-xs font-bold transition" title="Padam">
                   Padam
                 </button>
               </div>
@@ -1986,6 +2281,7 @@ function writeStudentsSheet_(sh, list) {
         const sizeLabel = s.shirtSize
           ? `<span class="rounded-full bg-white border border-[#ebd3d7] px-2 py-0.5 text-[11px] font-bold text-[#882d3c]">Saiz ${escapeHtml(s.shirtSize)}</span>`
           : '';
+        const safeIdArg = escapeJs(String(s.id));
 
         return `
           <div class="rounded-2xl bg-white border border-[#f0dce0] p-4 shadow-sm space-y-3">
@@ -1995,8 +2291,8 @@ function writeStudentsSheet_(sh, list) {
                 <h4 class="font-bold text-sm text-[#1e293b] leading-snug mt-0.5">${escapeHtml(s.name)}</h4>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button onclick="openEditStudentModal(${s.id})" class="btn-soft rounded-full px-2.5 py-1 text-[11px] font-bold">Sunting</button>
-                <button onclick="deleteStudent(${s.id})" class="rounded-full bg-[#fbf0ee] border border-[#ebd0cb] text-[#61231f] px-2.5 py-1 text-[11px] font-bold">Padam</button>
+                <button onclick="openEditStudentModal('${safeIdArg}')" class="btn-soft rounded-full px-2.5 py-1 text-[11px] font-bold">Sunting</button>
+                <button onclick="deleteStudent('${safeIdArg}')" class="rounded-full bg-[#fbf0ee] border border-[#ebd0cb] text-[#61231f] px-2.5 py-1 text-[11px] font-bold">Padam</button>
               </div>
             </div>
 
@@ -2137,7 +2433,7 @@ function writeStudentsSheet_(sh, list) {
     function openEditStudentModal(studentId) {
       const yr = appState.selectedYear;
       const list = appState.studentsByYear[yr] || [];
-      const s = list.find(item => Number(item.id) === Number(studentId));
+      const s = list.find(item => String(item.id) === String(studentId));
       if (!s) return;
 
       document.getElementById('studentModalTitle').textContent = 'Sunting Maklumat Pelajar';
@@ -2170,7 +2466,6 @@ function writeStudentsSheet_(sh, list) {
     }
 
     function onStudentAgeOrGenderChange() {
-      // Tidak menimpa saiz jika pengguna sudah memilih secara manual kecuali semasa tambah baru
       const isEdit = Boolean(document.getElementById('editStudentId')?.value);
       if (!isEdit) {
         applyAutoShirtSize();
@@ -2310,7 +2605,7 @@ function writeStudentsSheet_(sh, list) {
       showToast(`Semua data pelajar Sesi ${yr} telah dikosongkan.`, 'info');
     }
 
-/* =======================================================================
+    /* =======================================================================
        10. EKSPORT CSV (UTF-8 BOM) MENGIKUT TAHUN SEMASA
        ======================================================================= */
     function exportCsvCurrentYear() {
